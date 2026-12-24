@@ -395,11 +395,17 @@ The delivered package must include:
 
 ### 8.1 Frontend Technology
 
-- The production frontend must be developed using Angular.
-- Tailwind CSS must be used for styling and responsive layout.
-- The frontend must communicate with backend services through documented REST APIs using JSON.
-- Frontend components must be modular and maintainable.
-- Authentication and authorization must be integrated with the backend security model.
+The production frontend must meet the following requirements:
+
+- **Framework:** Angular 19.
+- **Architecture:** Angular standalone application architecture using standalone components, directives and pipes.
+- **Styling:** Tailwind CSS v4.
+- **Language:** TypeScript compatible with the selected Angular 19 release.
+- **Communication:** Documented REST APIs using JSON.
+- **Build:** Angular production build must complete successfully.
+- **Dependency management:** Compatible dependency versions must be recorded in package manifests and lockfiles.
+
+The frontend must not substitute another major Angular version or Tailwind CSS major version without product-owner approval.
 
 ### 8.2 Functional Interface
 
@@ -413,7 +419,39 @@ The delivered package must include:
 - Roundtable discussions and final outputs are presented in an understandable format.
 - Administrative interfaces are separated from ordinary user interfaces according to permissions.
 
-### 8.3 Frontend Integration
+### 8.3 Frontend Architecture and Styling
+
+- The application uses Angular 19 standalone architecture.
+- Application routes and navigation are organized into maintainable feature areas.
+- Reusable standalone components are used for shared interface elements.
+- Angular services are used for backend communication and shared application functionality.
+- Tailwind CSS v4 is configured using its supported Angular integration.
+- Tailwind utility classes are used consistently for layout, spacing, typography, colours and responsive behaviour.
+- Shared design patterns are implemented consistently across dashboards, forms and roundtable interfaces.
+- Styling must not depend on a mixture of incompatible Tailwind major-version configurations.
+- Frontend dependencies must be maintained in the project manifest and lockfile.
+
+### 8.4 Responsive Behaviour
+
+- The interface works at common desktop, tablet and mobile viewport sizes.
+- Navigation and dashboard layouts adapt to available screen width.
+- Forms and interactive controls remain usable on mobile devices.
+- Roundtable presentation remains readable on smaller screens.
+- Content must not require unintended horizontal scrolling at supported viewport sizes.
+- Responsive behaviour must be tested on the agreed browser and device matrix.
+
+**Acceptance tests:**
+
+1. Verify that the Angular application uses Angular 19 dependencies.
+2. Verify that the application uses standalone architecture.
+3. Verify that Tailwind CSS v4 is installed and configured correctly.
+4. Verify that the production build completes without errors.
+5. Verify that the application runs in the agreed development and deployment environments.
+6. Verify that the main user journeys work at desktop, tablet and mobile viewport sizes.
+7. Verify that forms, navigation, dashboards and roundtable presentation remain usable at those sizes.
+8. Verify that the frontend does not expose backend credentials or private configuration.
+
+### 8.5 Frontend Integration
 
 - Angular services communicate with the appropriate backend endpoints.
 - API responses and errors are handled consistently.
@@ -424,12 +462,11 @@ The delivered package must include:
 
 **Acceptance tests:**
 
-- Verify that the Angular application builds and runs in the agreed environment.
-- Execute the main user journeys on supported desktop and mobile browsers.
 - Verify successful and failed API response handling.
 - Verify protected-route behaviour for different user roles.
 - Verify that unauthorized users cannot gain access by bypassing frontend navigation.
 - Verify that the interface reflects actual backend session and payment status.
+- Verify that API contracts and frontend service implementations remain consistent.
 
 ## 9. Administration
 
@@ -495,6 +532,9 @@ The development team must deliver:
 - Access-control and privacy tests.
 - Failure-handling tests.
 - Angular frontend and responsive UI tests.
+- Tests confirming Angular 19 and Tailwind CSS v4 dependency configuration.
+- Tests confirming successful Angular production builds.
+- Tests for standalone component routing and frontend API integration.
 - Test execution reports.
 - A list of known defects and deferred requirements.
 
@@ -511,6 +551,7 @@ The development team must deliver:
 - Agent configuration and orchestration documentation.
 - Agent autonomy, memory and communication design documentation.
 - Angular frontend architecture and component documentation.
+- Angular and Tailwind CSS installation and configuration instructions.
 - Environment-variable and configuration instructions.
 - Setup and deployment instructions.
 - Automated test suite and test reports.
@@ -527,7 +568,7 @@ The platform must be deployable from the delivered source code and documentation
 |---|---|
 | M1 — Foundation | Authentication, roles, database, core APIs and deployment foundation pass tests. |
 | M2 — AI Engine | Core agents, specialist-agent support, autonomous behaviour, persistent memory, dynamic communication, multi-round orchestration and evidence handling pass tests. |
-| M3 — Frontend | Angular application, Tailwind styling, backend integration and responsive user journeys pass tests. |
+| M3 — Frontend | Angular 19 standalone application, Tailwind CSS v4 styling, backend integration and responsive user journeys pass tests. |
 | M4 — T1 | Public roundtable creation, ticketing, viewing and recording access pass tests. |
 | M5 — T2 | Sponsored roundtable commissioning, project integration, promotion workflow and recording access pass tests. |
 | M6 — T3 | Private commissioning, Business Brief approval, payment, scheduling, deliberation, viewing and recording pass tests. |
@@ -543,11 +584,12 @@ The platform is considered ready for final acceptance when:
 1. All agreed Must requirements are implemented.
 2. T1, T2 and T3 critical user journeys pass end-to-end testing.
 3. AI agent orchestration, autonomy, memory, communication and evidence-handling requirements pass testing.
-4. Angular frontend and backend integration requirements pass testing.
-5. Security and privacy requirements pass verification.
-6. No unresolved critical or high-severity defects remain.
-7. Required documentation and source code are delivered.
-8. The platform is successfully deployed in the agreed production environment.
-9. The client has reviewed and approved the final demonstration and test report.
+4. Angular 19 standalone frontend and backend integration requirements pass testing.
+5. Tailwind CSS v4 integration and responsive styling requirements pass testing.
+6. Security and privacy requirements pass verification.
+7. No unresolved critical or high-severity defects remain.
+8. Required documentation and source code are delivered.
+9. The platform is successfully deployed in the agreed production environment.
+10. The client has reviewed and approved the final demonstration and test report.
 
 Any deferred requirements, exclusions or outstanding TBD decisions must be documented and agreed in writing before final acceptance.
