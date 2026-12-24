@@ -73,15 +73,107 @@ The platform must support:
 - Multi-round deliberation, including review and challenge of earlier findings.
 - Consolidation of agent outputs into a final synthesis.
 - Configurable agent composition according to the service tier and topic.
+- Autonomous agent decision-making within defined roles, permissions and objectives.
+- Dynamic communication between agents during deliberation.
+- Contextual memory that allows agents to retain and retrieve relevant information.
+- Adaptive participation based on findings, challenges and new information.
+
+#### 3.3.1 Autonomous Agent Behaviour
+
+Each agent must operate as an independent software unit with:
+
+- A defined role, objectives and operating instructions.
+- Access to an LLM through the provider-neutral integration layer.
+- Access to relevant contextual information and permitted memory.
+- The ability to evaluate its assigned task and determine its next action.
+- The ability to decide whether additional analysis, clarification or communication is required.
+- The ability to revise its conclusions when new evidence or valid challenges arise.
+
+Agents must not depend exclusively on a fixed, hardcoded sequence of responses.
 
 **Acceptance tests:**
 
-- Each core agent can be invoked and returns a valid structured response.
-- Specialist agents can be added without rewriting the core orchestration logic.
-- Agent outputs are passed to subsequent agents correctly.
-- The Critic can identify unsupported claims, contradictions and gaps.
-- The Synthesizer produces a consolidated result from the deliberation.
-- Agent failures are logged and handled without silently producing an incomplete result.
+1. Invoke an agent with a defined objective and verify that it produces a role-appropriate response.
+2. Supply new findings and verify that the agent can revise its earlier analysis.
+3. Present a scenario requiring additional investigation and verify that the agent can request or initiate an appropriate next action.
+4. Verify that agent actions remain within their assigned permissions and objectives.
+5. Verify that an agent's output is generated dynamically rather than retrieved from a predefined response script.
+
+#### 3.3.2 Agent Memory
+
+The platform must support:
+
+- Agent-specific working memory.
+- Shared roundtable context accessible to authorized participating agents.
+- Session history and previous deliberation findings.
+- Retrieval of relevant information from permitted knowledge sources.
+- Memory updates as new findings and conclusions emerge.
+- Controlled retention and deletion according to platform policies.
+- Isolation of private client information between T3 sessions.
+
+Agents must distinguish between current-session context, retained knowledge and externally sourced information.
+
+**Acceptance tests:**
+
+1. Verify that an agent can retrieve relevant information previously stored in its permitted memory.
+2. Verify that an agent can use earlier findings in a subsequent deliberation round.
+3. Verify that memory updates are available to the appropriate agent or shared context.
+4. Verify that unrelated information is not incorrectly retrieved as relevant context.
+5. Verify that one T3 client's private memory cannot be accessed by another client's session.
+6. Verify that memory retention and deletion policies are enforced.
+
+#### 3.3.3 Dynamic Agent-to-Agent Communication
+
+Agents must be able to communicate during deliberation without relying exclusively on the orchestrator to pass a fixed sequence of predetermined outputs.
+
+Permitted communication includes:
+
+- Sharing findings and evidence.
+- Asking another agent for clarification.
+- Requesting additional analysis.
+- Challenging assumptions or conclusions.
+- Identifying contradictions or missing information.
+- Providing revised findings.
+- Responding to challenges and updating conclusions.
+
+The communication system must maintain identifiable sender, recipient, message type, timestamp and relevant session context.
+
+**Acceptance tests:**
+
+1. Verify that one agent can send a message to another participating agent.
+2. Verify that the receiving agent can process and respond to the message.
+3. Verify that an agent can challenge another agent's finding.
+4. Verify that the original agent can respond and revise its conclusion when appropriate.
+5. Verify that communication history is retained as part of the roundtable record.
+6. Verify that agents cannot communicate across unauthorized private sessions.
+
+#### 3.3.4 Agent Manager and Orchestration
+
+The Agent Manager / Roundtable Orchestrator must:
+
+- Create and manage roundtable sessions.
+- Select the appropriate core and specialist agents.
+- Assign objectives and provide relevant context.
+- Coordinate autonomous agent activity.
+- Maintain the shared deliberation state.
+- Monitor progress and execution limits.
+- Prevent indefinite agent-to-agent communication loops.
+- Handle agent failures, retries and timeouts.
+- Determine when the deliberation is sufficiently complete for synthesis.
+- Deliver the final consolidated result.
+
+For T2 and T3, the facilitator must also manage the initiating member's or client's participation according to the purchased service.
+
+**Acceptance tests:**
+
+- A roundtable starts with the correct agent composition.
+- Agents receive the correct topic and business context.
+- The orchestrator maintains a consistent shared session state.
+- Agents can communicate and revise findings during deliberation.
+- Configured execution limits are enforced.
+- Agent failures are recorded and handled.
+- The Synthesizer receives the relevant final deliberation outputs.
+- The session produces a final result or an explicit failure status.
 
 ### 3.4 Evidence and Research Integrity
 
@@ -99,6 +191,8 @@ The platform must support:
 - Submit an unsupported claim and verify that it is not automatically classified as verified.
 - Submit an AI-generated hypothesis and verify that its status remains identifiable in the final synthesis.
 - Verify that missing or invalid source information is flagged.
+- Verify that evidence references remain traceable through multiple deliberation rounds.
+- Verify that an agent cannot silently convert an unsupported claim into a verified fact.
 
 ### 3.5 AI Provider Integration
 
@@ -220,9 +314,21 @@ The platform must support:
 - Relevant industry-specific specialists can be included.
 - Agents deliberate through multiple rounds.
 - Agents can review, challenge and refine one another's findings.
+- Agents can initiate relevant communications and requests for further analysis.
+- Agents can adapt their subsequent contributions based on new findings and challenges.
+- Relevant contextual memory is available to authorized agents.
 - Research incorporates relevant model knowledge, client-provided information and live internet research.
 - External research sources are attributed.
 - The final synthesis reflects the approved Business Brief and deliberation outputs.
+
+**Acceptance tests:**
+
+- Verify that all required agents receive the approved Business Brief.
+- Verify that agents complete multiple deliberation rounds.
+- Verify that agent communication and revisions are recorded.
+- Verify that relevant memory is available during the session.
+- Verify that the final synthesis reflects material findings and challenges.
+- Verify that private session context is isolated from other clients.
 
 ### 6.4 Viewing and Recording
 
@@ -242,8 +348,9 @@ The platform must support:
 - Private T3 content must not be reused in public T1 or T2 roundtables.
 - Access to private session data is permission-controlled.
 - Private client data is protected during storage and transmission.
+- Agent memory and communication records must respect session-level access boundaries.
 
-**Acceptance test:** Attempt to access a T3 session using another client's account and verify that access is denied. Verify that T3 content is excluded from public roundtable inputs.
+**Acceptance test:** Attempt to access a T3 session using another client's account and verify that access is denied. Verify that T3 content is excluded from public roundtable inputs and inaccessible through another client's agent memory.
 
 ### 6.6 Rescheduling and Cancellation
 
@@ -286,14 +393,43 @@ The delivered package must include:
 
 ## 8. User Interface and Experience
 
+### 8.1 Frontend Technology
+
+- The production frontend must be developed using Angular.
+- Tailwind CSS must be used for styling and responsive layout.
+- The frontend must communicate with backend services through documented REST APIs using JSON.
+- Frontend components must be modular and maintainable.
+- Authentication and authorization must be integrated with the backend security model.
+
+### 8.2 Functional Interface
+
 - The platform provides a consistent interface across desktop and mobile screen sizes.
 - Users can access their dashboard and relevant services.
 - Service status, payment status and session details are clearly displayed.
 - Users receive appropriate confirmations for important actions.
 - Forms validate required fields and provide understandable error messages.
 - Loading, empty, success and failure states are handled.
+- Long-running AI operations display meaningful progress and status information.
+- Roundtable discussions and final outputs are presented in an understandable format.
+- Administrative interfaces are separated from ordinary user interfaces according to permissions.
 
-**Acceptance test:** Execute the main user journeys on supported desktop and mobile browsers.
+### 8.3 Frontend Integration
+
+- Angular services communicate with the appropriate backend endpoints.
+- API responses and errors are handled consistently.
+- Authentication state is managed correctly.
+- Protected routes are restricted to authorized users.
+- Backend authorization remains authoritative.
+- Frontend state remains consistent with payment, booking and roundtable session status.
+
+**Acceptance tests:**
+
+- Verify that the Angular application builds and runs in the agreed environment.
+- Execute the main user journeys on supported desktop and mobile browsers.
+- Verify successful and failed API response handling.
+- Verify protected-route behaviour for different user roles.
+- Verify that unauthorized users cannot gain access by bypassing frontend navigation.
+- Verify that the interface reflects actual backend session and payment status.
 
 ## 9. Administration
 
@@ -306,6 +442,8 @@ Authorized administrators must be able to:
 - View relevant payment and booking records.
 - Manage recordings and access policies.
 - Configure agent and model settings.
+- Configure agent roles, specialist availability and permitted capabilities.
+- Review agent communication and deliberation records where authorized.
 - Review system errors and operational logs.
 
 **Acceptance test:** Verify each administrative function using an authorized administrator account and confirm that ordinary users cannot access administrative functions.
@@ -320,6 +458,8 @@ Authorized administrators must be able to:
 - Input validation is implemented for all public APIs.
 - Administrative operations are permission-controlled.
 - Relevant security and administrative events are logged.
+- Agent memory and communication access are restricted by session and role.
+- LLM and external tool access is controlled by configured permissions.
 
 ### Reliability
 
@@ -328,6 +468,8 @@ Authorized administrators must be able to:
 - Interrupted workflows can be identified and recovered according to the agreed recovery policy.
 - Duplicate payment notifications do not create duplicate entitlements.
 - Data consistency is maintained across payment, booking and session states.
+- Agent execution limits and failure recovery prevent uncontrolled execution.
+- Memory and communication records are persisted according to the agreed retention policy.
 
 ### Performance
 
@@ -335,6 +477,7 @@ Authorized administrators must be able to:
 - AI execution progress and delays are communicated to users.
 - Long-running processes do not block unrelated user operations.
 - The system supports the agreed concurrent-user and session capacity.
+- Agent communication and memory retrieval remain within agreed execution limits.
 
 **TBD:** Numerical response-time, uptime, concurrency, recovery and retention targets must be agreed before performance acceptance.
 
@@ -344,10 +487,14 @@ The development team must deliver:
 
 - Automated unit tests for core services and agent components.
 - Integration tests for API, database, payment and AI-provider workflows.
+- Tests for agent autonomy and dynamic decision-making.
+- Tests for persistent memory retrieval, updates and isolation.
+- Tests for dynamic agent-to-agent communication.
+- Tests for multi-round deliberation and final synthesis.
 - End-to-end tests for T1, T2 and T3 user journeys.
 - Access-control and privacy tests.
 - Failure-handling tests.
-- Responsive UI tests.
+- Angular frontend and responsive UI tests.
 - Test execution reports.
 - A list of known defects and deferred requirements.
 
@@ -362,6 +509,8 @@ The development team must deliver:
 - API documentation.
 - Database schema and data model documentation.
 - Agent configuration and orchestration documentation.
+- Agent autonomy, memory and communication design documentation.
+- Angular frontend architecture and component documentation.
 - Environment-variable and configuration instructions.
 - Setup and deployment instructions.
 - Automated test suite and test reports.
@@ -377,12 +526,13 @@ The platform must be deployable from the delivered source code and documentation
 | Milestone | Acceptance condition |
 |---|---|
 | M1 — Foundation | Authentication, roles, database, core APIs and deployment foundation pass tests. |
-| M2 — AI Engine | Core agents, specialist-agent support, multi-round orchestration and evidence handling pass tests. |
-| M3 — T1 | Public roundtable creation, ticketing, viewing and recording access pass tests. |
-| M4 — T2 | Sponsored roundtable commissioning, project integration, promotion workflow and recording access pass tests. |
-| M5 — T3 | Private commissioning, Business Brief approval, payment, scheduling, deliberation, viewing and recording pass tests. |
-| M6 — Add-ons | Interactive participation and Comprehensive Business Strategy Package pass their respective tests. |
-| M7 — Production Handover | Security, performance, documentation, deployment and handover requirements are accepted. |
+| M2 — AI Engine | Core agents, specialist-agent support, autonomous behaviour, persistent memory, dynamic communication, multi-round orchestration and evidence handling pass tests. |
+| M3 — Frontend | Angular application, Tailwind styling, backend integration and responsive user journeys pass tests. |
+| M4 — T1 | Public roundtable creation, ticketing, viewing and recording access pass tests. |
+| M5 — T2 | Sponsored roundtable commissioning, project integration, promotion workflow and recording access pass tests. |
+| M6 — T3 | Private commissioning, Business Brief approval, payment, scheduling, deliberation, viewing and recording pass tests. |
+| M7 — Add-ons | Interactive participation and Comprehensive Business Strategy Package pass their respective tests. |
+| M8 — Production Handover | Security, performance, documentation, deployment and handover requirements are accepted. |
 
 Milestones may be delivered in a different sequence if agreed in the development plan.
 
@@ -392,11 +542,12 @@ The platform is considered ready for final acceptance when:
 
 1. All agreed Must requirements are implemented.
 2. T1, T2 and T3 critical user journeys pass end-to-end testing.
-3. AI agent orchestration and evidence-handling requirements pass testing.
-4. Security and privacy requirements pass verification.
-5. No unresolved critical or high-severity defects remain.
-6. Required documentation and source code are delivered.
-7. The platform is successfully deployed in the agreed production environment.
-8. The client has reviewed and approved the final demonstration and test report.
+3. AI agent orchestration, autonomy, memory, communication and evidence-handling requirements pass testing.
+4. Angular frontend and backend integration requirements pass testing.
+5. Security and privacy requirements pass verification.
+6. No unresolved critical or high-severity defects remain.
+7. Required documentation and source code are delivered.
+8. The platform is successfully deployed in the agreed production environment.
+9. The client has reviewed and approved the final demonstration and test report.
 
 Any deferred requirements, exclusions or outstanding TBD decisions must be documented and agreed in writing before final acceptance.
