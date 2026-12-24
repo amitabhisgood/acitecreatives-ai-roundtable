@@ -87,10 +87,12 @@ In particular:
 - Payments, booking, scheduling and recordings are not implemented.
 - No production user dashboard or administration interface exists.
 - Voice, video and persona presentation are not implemented.
-- Angular frontend is not yet implemented.
+- Angular 19 frontend is not yet implemented.
 - T1, T2 and T3 commercial workflows are not yet implemented.
 
-The engineering team should use the existing prototype as a starting point and assess its suitability before extending or restructuring it.
+The engineering team should review the existing prototype and assess its suitability before extending or restructuring it.
+
+Existing functionality should be preserved where appropriate. Any proposed architectural replacement should be discussed with the product owner.
 
 ## 4. Core Agent Architecture
 
@@ -325,15 +327,19 @@ These add-ons are optional and are not part of the standard T3 package.
 
 The development engagement should cover the following areas.
 
-### A. Frontend — Angular
+### A. Frontend — Angular 19
 
-**Required technology: Angular with Tailwind CSS.**
+**Required technology: Angular 19 with standalone architecture and Tailwind CSS v4.**
 
-The frontend must be developed as a responsive web application.
+The frontend must be developed as a responsive, modular web application.
+
+Angular 19 is the specified frontend baseline. Standalone components and Angular's standalone application architecture should be used rather than introducing a new NgModule-based architecture.
 
 Expected deliverables:
 
-- Angular application architecture.
+- Angular 19 application architecture.
+- Standalone components, directives and pipes.
+- Application routing and navigation.
 - User registration and authentication interfaces.
 - User dashboards.
 - T1, T2 and T3 service interfaces.
@@ -344,8 +350,10 @@ Expected deliverables:
 - Recording access.
 - Administration interface.
 - Agent discussion presentation interface.
+- Responsive layouts for desktop, tablet and mobile.
+- Reusable UI components and consistent styling.
 
-The frontend should communicate with the backend using REST APIs and JSON.
+The frontend should communicate with the backend using documented REST APIs and JSON.
 
 ### B. Backend and AI Engine
 
@@ -392,10 +400,14 @@ The frontend should communicate with the backend using REST APIs and JSON.
 
 ## 10. Technology Stack
 
+The following is the specified technology baseline and proposed production stack. Final implementation details should be confirmed during architecture review.
+
 | Component | Technology |
 |---|---|
-| Frontend | Angular |
-| Frontend styling | Tailwind CSS |
+| Frontend framework | Angular 19 |
+| Frontend architecture | Standalone components and standalone application architecture |
+| Frontend styling | Tailwind CSS v4 |
+| Frontend language | TypeScript |
 | Frontend/backend communication | REST APIs, JSON |
 | Backend | Python, FastAPI |
 | Data validation | Pydantic |
@@ -405,17 +417,43 @@ The frontend should communicate with the backend using REST APIs and JSON.
 | Agent memory | Firestore-backed contextual memory |
 | Authentication | Firebase Authentication |
 | Persistence | Firestore |
-| Testing | Pytest |
+| Testing | Pytest and Angular testing tools |
 | API documentation | FastAPI Swagger/OpenAPI |
 | Deployment | Google Cloud Run |
 | Frontend hosting | Firebase Hosting |
 | Recording storage | Cloud storage |
 
+### Technology and Version Requirements
+
+- Angular must use version 19 as the agreed frontend baseline.
+- Angular development should follow the standalone architecture.
+- Tailwind CSS must use the v4 configuration and integration approach.
+- Compatible TypeScript, Node.js and Angular CLI versions must be selected according to Angular 19 requirements.
+- Exact dependency versions should be recorded in project manifests and lockfiles.
+- Any proposed major framework upgrade or technology substitution requires product-owner approval.
+
 The existing backend prototype uses Python, FastAPI and Pydantic. The Angular frontend and remaining production infrastructure are planned development deliverables.
 
-Final technical choices should be confirmed during architecture review.
+## 11. API and Integration Requirements
 
-## 11. Engineering Expectations
+The frontend and backend should communicate through documented, versioned REST APIs.
+
+Expected requirements:
+
+- Define API contracts before integrating major frontend workflows.
+- Use JSON request and response structures.
+- Provide consistent response and error formats.
+- Implement authentication and authorization for protected endpoints.
+- Document endpoints using OpenAPI/Swagger.
+- Validate request and response data.
+- Handle asynchronous roundtable execution and status updates.
+- Support appropriate timeout, retry and failure handling.
+- Keep LLM provider credentials and other secrets on the backend.
+- Avoid exposing private business information through public APIs.
+
+The engineering team should provide API documentation and integration examples as part of the handover.
+
+## 12. Engineering Expectations
 
 The implementation should follow these principles:
 
@@ -430,8 +468,10 @@ The implementation should follow these principles:
 9. **Scalability:** Support asynchronous AI execution and concurrent sessions.
 10. **Testability:** Provide automated tests for critical workflows.
 11. **Maintainability:** Deliver clear code, documentation and deployment instructions.
+12. **Frontend consistency:** Use Angular 19 standalone architecture and Tailwind CSS v4 consistently.
+13. **Configuration management:** Keep environment-specific settings and secrets outside committed source code.
 
-## 12. Existing Project Documentation
+## 13. Existing Project Documentation
 
 The repository includes the following specifications:
 
@@ -448,42 +488,47 @@ These documents should be reviewed together before implementation.
 
 Where a requirement is marked TBD or remains undecided, the engineering team should seek product-owner approval rather than assume a commercial or operational policy.
 
-## 13. Suggested Development Phases
+## 14. Suggested Development Phases
 
 | Phase | Scope |
 |---|---|
 | 1 | Review existing prototype and finalize technical architecture |
 | 2 | Implement autonomous agents, contextual memory and dynamic communication |
 | 3 | Complete multi-round orchestration and research capabilities |
-| 4 | Build Angular frontend, authentication and persistence |
-| 5 | Implement T1 workflows |
-| 6 | Implement T2 workflows |
-| 7 | Implement T3 workflows |
-| 8 | Implement audio, recording and presentation capabilities |
-| 9 | Integrate optional paid add-ons |
-| 10 | Testing, security, deployment and production handover |
+| 4 | Build Angular 19 standalone frontend using Tailwind CSS v4 |
+| 5 | Implement authentication, persistence and API integration |
+| 6 | Implement T1 workflows |
+| 7 | Implement T2 workflows |
+| 8 | Implement T3 workflows |
+| 9 | Implement audio, recording and presentation capabilities |
+| 10 | Integrate optional paid add-ons |
+| 11 | Testing, security, deployment and production handover |
 
 The final sequencing should be agreed with the engineering team.
 
-## 14. Definition of Successful Handover
+## 15. Definition of Successful Handover
 
 The engagement is considered successfully delivered when:
 
 - The agreed T1, T2 and T3 requirements are implemented.
-- The Angular frontend is integrated with the backend.
+- The Angular 19 standalone frontend is integrated with the backend.
+- Tailwind CSS v4 is correctly integrated and used for frontend styling.
 - The core multi-agent engine supports configurable autonomous multi-round deliberation.
 - Agents support contextual memory and dynamic communication.
 - Evidence and source attribution requirements are met.
+- Frontend and backend API integration is documented.
 - All critical user journeys pass acceptance testing.
+- Responsive frontend behaviour is verified.
 - Private-session access controls are verified.
 - The platform is deployed in the agreed production environment.
 - Automated tests and test reports are delivered.
 - Complete source code and deployment documentation are handed over.
+- Environment configuration and deployment instructions are documented.
 - Outstanding issues and deferred requirements are documented.
 
 The detailed pass/fail conditions are defined in `ACCEPTANCE_CRITERIA.md`.
 
-## 15. Scope and Commercial Decisions
+## 16. Scope and Commercial Decisions
 
 The following items require product-owner confirmation before final implementation:
 
@@ -499,8 +544,25 @@ The following items require product-owner confirmation before final implementati
 
 These decisions should be documented and incorporated into the development plan.
 
-## 16. Project Ownership and Communication
+## 17. Project Ownership and Communication
 
 **Product:** AciteCreatives AI Roundtable  
 **Owner:** AciteCreatives  
-**Repository
+**Repository:** https://github.com/amitabhisgood/acitecreatives-ai-roundtable
+
+The product owner will provide product direction, clarify requirements and approve material changes in scope.
+
+The engineering team is expected to provide:
+
+- Technical implementation proposals.
+- Development milestones.
+- Progress demonstrations.
+- Test evidence.
+- Documentation.
+- Final source-code and deployment handover.
+
+Major requirements, scope changes and delivery decisions should be documented in writing.
+
+---
+
+**End of Handoff Document**
