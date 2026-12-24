@@ -26,10 +26,12 @@ The architecture follows these principles:
 4. Structured communication between agents.
 5. Evidence attribution and provenance tracking.
 6. Configurable specialist-agent selection.
-7. Multi-round deliberation.
-8. Secure separation of public and private content.
-9. Independently testable APIs and services.
-10. Scalable deployment architecture.
+7. Autonomous, dynamic agent behaviour.
+8. Contextual memory and knowledge retention.
+9. Multi-round deliberation.
+10. Secure separation of public and private content.
+11. Independently testable APIs and services.
+12. Scalable deployment architecture.
 
 ---
 
@@ -37,9 +39,9 @@ The architecture follows these principles:
 
 The proposed system consists of the following logical layers.
 
-### 3.1 Presentation Layer
+### 3.1 Presentation Layer — Angular Frontend
 
-Provides interfaces for:
+The presentation layer provides the web interface for:
 
 - Public visitors.
 - Registered members.
@@ -47,22 +49,31 @@ Provides interfaces for:
 - T3 private clients.
 - Platform administrators.
 
-Responsibilities:
+**Technology: Angular and Tailwind CSS.**
 
-- User registration and authentication.
+The Angular application will provide:
+
+- User registration and authentication interfaces.
 - Roundtable discovery and commissioning.
-- Business onboarding.
+- Business onboarding and Business Brief approval.
 - Payment and booking interfaces.
 - Live roundtable viewing.
 - Recording access.
-- Dashboard and session history.
+- User dashboards and session history.
 - Administrative management.
+- Roundtable interaction interfaces where permitted.
 
-**Proposed technology:** Angular and Tailwind CSS.
+The Angular frontend will communicate with the backend through REST APIs using JSON.
+
+Authentication tokens and user permissions will be handled through the defined security architecture.
+
+**Implementation status:** Planned. The current prototype does not yet include the Angular frontend.
 
 ### 3.2 Application and API Layer
 
-Acts as the interface between the frontend and backend services.
+Acts as the interface between the Angular frontend and backend services.
+
+**Technology: Python and FastAPI.**
 
 Responsibilities:
 
@@ -74,8 +85,7 @@ Responsibilities:
 - Payment workflow coordination.
 - Access control.
 - Session and recording management.
-
-**Proposed technology:** Python and FastAPI.
+- API communication with the AI orchestration layer.
 
 ### 3.3 AI Orchestration Layer
 
@@ -90,9 +100,11 @@ Responsibilities:
 - Coordinate agent execution.
 - Manage multiple deliberation rounds.
 - Track disagreements and unresolved issues.
+- Facilitate dynamic agent communication.
 - Validate evidence provenance.
 - Produce the final synthesis.
 - Maintain execution traces.
+- Manage agent memory and contextual information.
 
 The orchestrator must remain independent of individual LLM providers.
 
@@ -122,7 +134,51 @@ Potential specialist agents include:
 
 The four core agents remain permanent components of the platform.
 
-### 3.5 LLM Integration Layer
+### 3.5 Autonomous Agent Architecture
+
+The intended production system treats each AI agent as a dynamic software unit with a specialised responsibility, an LLM connection and access to relevant contextual memory.
+
+Agents must not depend on hardcoded discussion statements or fixed responses.
+
+Their contributions are generated dynamically at runtime.
+
+Target capabilities include:
+
+**A. Independent role execution**
+
+Each agent interprets its assigned responsibility and analyses the available information within its scope.
+
+**B. Dynamic decision-making**
+
+Agents determine what additional analysis, information or clarification is needed to fulfil their responsibilities.
+
+**C. Inter-agent communication**
+
+Agents exchange structured messages, findings, evidence, questions and challenges through the orchestration system.
+
+**D. Contextual memory**
+
+Agents maintain access to relevant previous findings, discussion history, business context and approved knowledge.
+
+Memory should support continuity across deliberation rounds and, where appropriate, subsequent sessions.
+
+**E. Adaptive participation**
+
+Agents adapt their contributions based on new findings, challenges, evidence and responses received from other agents.
+
+**F. Runtime collaboration**
+
+Agents may request further analysis, challenge another agent's conclusions or identify the need for additional specialist participation.
+
+**G. Goal-oriented execution**
+
+Each agent works towards the assigned roundtable objective while respecting its defined role and the orchestrator's coordination rules.
+
+The orchestrator acts as the Agent Manager, supervising communication, execution, context sharing and overall discussion progress.
+
+These capabilities define the target architecture. The current prototype implements role-based agents and initial orchestrated LLM execution; full autonomy, persistent contextual memory and adaptive collaboration remain development requirements.
+
+### 3.6 LLM Integration Layer
 
 Provides a provider-independent interface for language model execution.
 
@@ -142,7 +198,7 @@ The initial prototype supports:
 
 Future providers can be integrated without rewriting individual agent implementations.
 
-### 3.6 Research and Evidence Layer
+### 3.7 Research and Evidence Layer
 
 Provides research capabilities and evidence management.
 
@@ -164,9 +220,9 @@ Every material factual claim must distinguish between:
 
 The system must not fabricate sources or present unsupported hypotheses as verified facts.
 
-### 3.7 Persistence Layer
+### 3.8 Persistence and Memory Layer
 
-Stores platform information and execution records.
+Stores platform information, execution records and contextual memory.
 
 Proposed entities:
 
@@ -175,6 +231,8 @@ Proposed entities:
 - Roundtable requests.
 - Business Briefs.
 - Agent configurations.
+- Agent memory records.
+- Agent messages.
 - Agent execution records.
 - Evidence and source references.
 - Deliberation rounds.
@@ -184,16 +242,25 @@ Proposed entities:
 - Recording metadata.
 - Access permissions.
 
+The memory architecture should support:
+
+- Session-level contextual memory.
+- Agent-specific working memory.
+- Shared roundtable context.
+- Retrieval of relevant previous findings.
+- Controlled retention and access.
+- Separation of private client information.
+
 **Proposed technology:** Firebase Authentication and Firestore, subject to detailed database design.
 
-### 3.8 Infrastructure Layer
+### 3.9 Infrastructure Layer
 
 Responsible for deployment and operations.
 
 Proposed technologies:
 
 - Google Cloud Run for backend services.
-- Firebase Hosting for frontend delivery.
+- Firebase Hosting for Angular frontend delivery.
 - Firestore for application persistence.
 - Cloud storage for recording assets.
 - Monitoring, logging and backup services.
@@ -215,24 +282,29 @@ Final infrastructure choices will be established during detailed technical desig
 7. Collect findings and evidence.
 8. Pass findings to the Critic Agent.
 9. Identify unsupported claims, gaps and disagreements.
-10. Request additional analysis where necessary.
-11. Repeat deliberation rounds according to configured rules.
-12. Pass accepted findings to the Synthesizer.
-13. Generate structured final outputs.
-14. Validate output structure and evidence provenance.
-15. Store execution records and final deliverables.
+10. Allow agents to respond to relevant challenges.
+11. Request additional analysis where necessary.
+12. Repeat deliberation rounds according to configured rules.
+13. Pass accepted findings to the Synthesizer.
+14. Generate structured final outputs.
+15. Validate output structure and evidence provenance.
+16. Store execution records and final deliverables.
 
 ### 4.2 Deliberation Model
 
-The intended production architecture supports multiple rounds.
+The intended production architecture supports autonomous multi-round deliberation.
 
 Each round consists of:
 
 - Specialist analysis.
 - Sharing of findings.
 - Critical review.
+- Inter-agent communication.
 - Identification of unresolved issues.
 - Additional analysis where necessary.
+- Updating contextual memory.
+
+Agents should be able to adapt their subsequent contributions based on the discussion.
 
 The number of rounds and termination conditions should be configurable.
 
@@ -333,7 +405,7 @@ Characteristics:
 - Four permanent core agents.
 - Industry-specific specialist agents.
 - Named AI personas with distinct roles and voices.
-- Multiple rounds of deliberation.
+- Autonomous multi-round deliberation.
 - Live viewing and on-demand recording.
 - English at launch; Indian languages planned.
 - No reuse of private T3 content in public T1 or T2 sessions.
@@ -387,6 +459,8 @@ Requirements:
 - Audit logging.
 - No reuse of T3 content for public sessions.
 
+Agent memory and shared context must respect the same privacy boundaries.
+
 ---
 
 ## 7. Proposed Technology Stack
@@ -394,13 +468,17 @@ Requirements:
 | Layer | Proposed technology |
 |---|---|
 | Frontend | Angular, Tailwind CSS |
+| Frontend/backend communication | REST APIs, JSON |
 | Backend | Python, FastAPI |
+| Data validation | Pydantic |
 | AI orchestration | Custom Python multi-agent framework |
+| Agent memory | Firestore-backed contextual memory |
 | LLM integration | Provider-neutral adapter |
 | Initial LLM providers | Mock, Google Gemini |
 | Authentication | Firebase Authentication |
 | Persistence | Firestore |
 | Testing | Pytest |
+| API documentation | FastAPI Swagger/OpenAPI |
 | Deployment | Google Cloud Run |
 | Frontend hosting | Firebase Hosting |
 | Recording storage | Cloud storage |
@@ -442,7 +520,9 @@ The Critic's findings and specialist outputs are passed to the Synthesizer Agent
 
 The prototype does not yet implement:
 
-- Full multi-round deliberation.
+- Full autonomous multi-round deliberation.
+- Persistent agent memory.
+- Dynamic inter-agent communication beyond the orchestrated execution flow.
 - Live internet research integration.
 - Production-grade source verification.
 - Dynamic specialist-agent discovery.
@@ -452,7 +532,7 @@ The prototype does not yet implement:
 - Booking and scheduling.
 - Recording generation and playback.
 - Live voice or video interaction.
-- Frontend dashboards.
+- Angular frontend and dashboards.
 - T1, T2 and T3 commercial workflows.
 
 The prototype demonstrates the initial orchestration concept, not a production-ready platform.
@@ -478,6 +558,7 @@ Future API groups should include:
 - Roundtable commissioning.
 - Business Brief generation and approval.
 - Agent configuration.
+- Agent communication and memory.
 - Roundtable execution and monitoring.
 - Scheduling and bookings.
 - Payments and invoices.
@@ -496,11 +577,15 @@ Testing must cover:
 - Agent input and output validation.
 - Agent execution.
 - Orchestration sequence.
+- Agent communication.
+- Contextual memory and retrieval.
+- Autonomous decision-making.
 - Evidence classification.
 - Evidence provenance.
 - Multi-round deliberation.
 - Failure handling.
 - API request and response contracts.
+- Frontend/backend integration.
 - Access control.
 - Public/private data separation.
 - Payment and booking workflows.
