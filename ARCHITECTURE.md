@@ -14,44 +14,110 @@ It offers three service tiers:
 
 All three tiers share a common AI orchestration engine but have different commissioning, access, scheduling, privacy and commercial workflows.
 
+The Roundtable service is planned as an integrated extension of the existing AciteCreatives production platform at https://www.acitecreatives.com/.
+
 ---
 
 ## 2. Architectural Principles
 
 The architecture follows these principles:
 
-1. Modular and extensible components.
-2. Separation of AI orchestration from business workflows.
-3. Provider-neutral LLM integration.
-4. Structured communication between agents.
-5. Evidence attribution and provenance tracking.
-6. Configurable specialist-agent selection.
-7. Autonomous, dynamic agent behaviour.
-8. Contextual memory and knowledge retention.
-9. Multi-round deliberation.
-10. Secure separation of public and private content.
-11. Independently testable APIs and services.
-12. Scalable deployment architecture.
+1. Integration with the existing AciteCreatives platform.
+2. Modular and extensible components.
+3. Separation of AI orchestration from business workflows.
+4. Provider-neutral LLM integration.
+5. Structured communication between agents.
+6. Evidence attribution and provenance tracking.
+7. Configurable specialist-agent selection.
+8. Autonomous, dynamic agent behaviour.
+9. Contextual memory and knowledge retention.
+10. Multi-round deliberation.
+11. Secure separation of public and private content.
+12. Independently testable APIs and services.
+13. Scalable cloud deployment.
+14. Reuse of existing infrastructure wherever practical.
 
 ---
 
-## 3. High-Level Architecture
+## 3. Existing AciteCreatives Platform and Integration Strategy
+
+### 3.1 Existing Production Platform
+
+AciteCreatives.com is the existing production application.
+
+Its frontend uses:
+
+- Angular 19.
+- Angular standalone architecture.
+
+The existing application communicates with backend services through Google Cloud Run.
+
+The current service integration pattern uses structured JSON requests and responses.
+
+Firebase and Google Cloud provide the existing application infrastructure and supporting services.
+
+### 3.2 Existing Backend Integration Pattern
+
+The existing architecture follows this general flow:
+
+1. Angular initiates an application request.
+2. The frontend sends a structured JSON request to the relevant Cloud Run service.
+3. The Cloud Run service processes the request.
+4. The service returns a JSON response.
+5. Angular processes and displays the result.
+
+This existing integration pattern provides the foundation for Roundtable backend services.
+
+### 3.3 Roundtable Integration
+
+The Roundtable service will be integrated into the existing AciteCreatives application.
+
+The planned integration includes:
+
+- A Roundtable menu entry in the existing Angular application.
+- Angular-based Roundtable interfaces.
+- Integration with existing authentication and application services where appropriate.
+- JSON-based communication with backend APIs.
+- Cloud Run services for Roundtable business logic and AI execution.
+- Python-based AI orchestration and agent services.
+
+Roundtable will therefore be an integrated service within the AciteCreatives ecosystem rather than an unrelated standalone platform.
+
+### 3.4 Progressive Backend Evolution
+
+The existing Cloud Run integration pattern currently uses JSON-based processing.
+
+The Roundtable implementation will extend this pattern by introducing Python-based services.
+
+Most Python-based agent and orchestration functionality will be invoked through Cloud Run services.
+
+The intended request flow is:
+
+Angular frontend → Cloud Run API/service → Python application logic → AI orchestration and agents → structured JSON response → Angular frontend.
+
+Existing application services should continue operating independently.
+
+The introduction of Python must not unnecessarily disrupt existing production functionality.
+
+---
+
+## 4. High-Level Architecture
 
 The proposed system consists of the following logical layers.
 
-### 3.1 Presentation Layer — Angular Frontend
+### 4.1 Presentation Layer — Angular Frontend
 
-The presentation layer provides the web interface for:
+**Technology: Angular 19 standalone architecture and Tailwind CSS v4.**
+
+The Roundtable frontend will be integrated into the existing AciteCreatives Angular application.
+
+It will provide interfaces for:
 
 - Public visitors.
 - Registered members.
 - T2 sponsoring members.
 - T3 private clients.
 - Platform administrators.
-
-**Technology: Angular 19 (standalone architecture) and Tailwind CSS v4.**
-
-Angular 19 is the required frontend baseline, aligned with the existing AciteCreatives website technology stack.
 
 The Angular application will provide:
 
@@ -65,17 +131,17 @@ The Angular application will provide:
 - Administrative management.
 - Roundtable interaction interfaces where permitted.
 
-The Angular frontend will communicate with the backend through REST APIs using JSON.
+The frontend will communicate with backend services through REST APIs using JSON.
 
 Authentication tokens and user permissions will be handled through the defined security architecture.
 
-**Implementation status:** Planned. The current prototype does not yet include the Angular frontend.
+**Implementation status:** Existing AciteCreatives production frontend is based on Angular 19. Roundtable-specific interfaces and integration remain planned.
 
-### 3.2 Application and API Layer
+### 4.2 Application and API Layer
 
-Acts as the interface between the Angular frontend and backend services.
+The application layer connects Angular with backend business services and AI functionality.
 
-**Technology: Python and FastAPI.**
+**Technology: Google Cloud Run services, with Python and FastAPI for Roundtable APIs.**
 
 Responsibilities:
 
@@ -87,9 +153,12 @@ Responsibilities:
 - Payment workflow coordination.
 - Access control.
 - Session and recording management.
-- API communication with the AI orchestration layer.
+- Communication with the AI orchestration layer.
+- Structured JSON request and response handling.
 
-### 3.3 AI Orchestration Layer
+The backend will follow the existing Cloud Run integration pattern.
+
+### 4.3 AI Orchestration Layer
 
 The central intelligence coordination component.
 
@@ -108,7 +177,7 @@ Responsibilities:
 - Maintain execution traces.
 - Manage agent memory and contextual information.
 
-### 3.4 Agent Layer
+### 4.4 Agent Layer
 
 The platform uses four permanent core agents.
 
@@ -134,7 +203,7 @@ Potential specialist agents include:
 
 The four core agents remain permanent components of the platform.
 
-### 3.5 Autonomous Agent Architecture
+### 4.5 Autonomous Agent Architecture
 
 The intended production system treats each AI agent as a dynamic software unit with a specialised responsibility, an LLM connection and access to relevant contextual memory.
 
@@ -146,7 +215,7 @@ Target capabilities include:
 
 **A. Independent role execution**
 
-Each agent interprets its assigned responsibility and analyses the available information within its scope.
+Each agent interprets its assigned responsibility and analyses available information within its scope.
 
 **B. Dynamic decision-making**
 
@@ -178,7 +247,7 @@ The orchestrator acts as the Agent Manager, supervising communication, execution
 
 These capabilities define the target architecture. The current prototype implements role-based agents and initial orchestrated LLM execution; full autonomy, persistent contextual memory and adaptive collaboration remain development requirements.
 
-### 3.6 LLM Integration Layer
+### 4.6 LLM Integration Layer
 
 Provides a provider-independent interface for language model execution.
 
@@ -198,7 +267,7 @@ The initial prototype supports:
 
 Future providers can be integrated without rewriting individual agent implementations.
 
-### 3.7 Research and Evidence Layer
+### 4.7 Research and Evidence Layer
 
 Provides research capabilities and evidence management.
 
@@ -220,7 +289,7 @@ Every material factual claim must distinguish between:
 
 The system must not fabricate sources or present unsupported hypotheses as verified facts.
 
-### 3.8 Persistence and Memory Layer
+### 4.8 Persistence and Memory Layer
 
 Stores platform information, execution records and contextual memory.
 
@@ -251,27 +320,35 @@ The memory architecture should support:
 - Controlled retention and access.
 - Separation of private client information.
 
-**Proposed technology:** Firebase Authentication and Firestore, subject to detailed database design.
+**Proposed technology: Firebase Authentication and Cloud Firestore, integrated with the existing Firebase environment where appropriate.**
 
-### 3.9 Infrastructure Layer
+The detailed data model and security rules will be established during implementation.
 
-Responsible for deployment and operations.
+### 4.9 Infrastructure and Deployment Layer
 
-Proposed technologies:
+The Roundtable service will extend the existing AciteCreatives Google Cloud and Firebase infrastructure.
 
-- Google Cloud Run for backend services.
-- Firebase Hosting for Angular frontend delivery.
-- Firestore for application persistence.
-- Cloud storage for recording assets.
-- Monitoring, logging and backup services.
+| Component | Intended responsibility |
+|---|---|
+| Google Cloud Run | Backend service execution |
+| Python / FastAPI | Roundtable APIs and AI orchestration |
+| Firebase Hosting | Existing Angular application delivery |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Application data and contextual memory |
+| Cloud Storage | Recording and other file assets |
+| Cloud monitoring and logging | Operational visibility |
 
-Final infrastructure choices will be established during detailed technical design.
+Existing infrastructure will be reused where appropriate.
+
+Python services will be deployed through Cloud Run rather than requiring a separate frontend application.
+
+Detailed deployment configuration, service boundaries and infrastructure permissions will be established during technical implementation.
 
 ---
 
-## 4. Multi-Agent Execution Architecture
+## 5. Multi-Agent Execution Architecture
 
-### 4.1 Standard Execution Workflow
+### 5.1 Standard Execution Workflow
 
 1. Receive and validate the roundtable request.
 2. Identify the service tier.
@@ -289,8 +366,9 @@ Final infrastructure choices will be established during detailed technical desig
 14. Generate structured final outputs.
 15. Validate output structure and evidence provenance.
 16. Store execution records and final deliverables.
+17. Return the result through the backend API as structured JSON.
 
-### 4.2 Deliberation Model
+### 5.2 Deliberation Model
 
 The intended production architecture supports autonomous multi-round deliberation.
 
@@ -310,7 +388,7 @@ The number of rounds and termination conditions should be configurable.
 
 The Synthesizer produces the final consolidated output only after the configured deliberation process is complete.
 
-### 4.3 Evidence Management
+### 5.3 Evidence Management
 
 Every agent must preserve evidence status and source information when passing findings to another agent.
 
@@ -326,9 +404,9 @@ Requirements:
 
 ---
 
-## 5. Service-Tier Architecture
+## 6. Service-Tier Architecture
 
-### 5.1 T1 — Discover
+### 6.1 T1 — Discover
 
 **Service type:** Public sector roundtables.
 
@@ -353,7 +431,7 @@ Characteristics:
 - English at launch.
 - Indian-language support planned.
 
-### 5.2 T2 — Showcase
+### 6.2 T2 — Showcase
 
 **Service type:** Sponsored public sector roundtables.
 
@@ -381,7 +459,7 @@ Characteristics:
 
 Detailed audience access, delivery and interaction workflows remain subject to final product specification.
 
-### 5.3 T3 — Decide
+### 6.3 T3 — Decide
 
 **Service type:** Private business roundtables.
 
@@ -410,7 +488,7 @@ Characteristics:
 - English at launch; Indian languages planned.
 - No reuse of private T3 content in public T1 or T2 sessions.
 
-### 5.4 T3 Optional Add-ons
+### 6.4 T3 Optional Add-ons
 
 **A. Interactive Roundtable**
 
@@ -433,7 +511,7 @@ Neither add-on is included automatically in the standard T3 viewing service.
 
 ---
 
-## 6. Security and Privacy Architecture
+## 7. Security and Privacy Architecture
 
 The platform must enforce clear separation between public and private services.
 
@@ -461,36 +539,38 @@ Requirements:
 
 Agent memory and shared context must respect the same privacy boundaries.
 
+Firebase security rules and backend authorization must enforce the relevant access restrictions.
+
 ---
 
-## 7. Proposed Technology Stack
+## 8. Proposed Technology Stack
 
-| Layer | Proposed technology |
+| Layer | Technology |
 |---|---|
-| Frontend framework | Angular 19, standalone architecture |
+| Existing production frontend | Angular 19 |
+| Roundtable frontend | Angular 19 standalone architecture |
 | Frontend styling | Tailwind CSS v4 |
 | Frontend/backend communication | REST APIs, JSON |
-| Backend | Python, FastAPI |
+| Cloud backend infrastructure | Google Cloud Run |
+| Roundtable backend | Python, FastAPI |
 | Data validation | Pydantic |
 | AI orchestration | Custom Python multi-agent framework |
 | Agent memory | Firestore-backed contextual memory |
 | LLM integration | Provider-neutral adapter |
 | Initial LLM providers | Mock, Google Gemini |
 | Authentication | Firebase Authentication |
-| Persistence | Firestore |
+| Persistence | Cloud Firestore |
+| Frontend hosting | Firebase Hosting |
+| Recording storage | Cloud Storage |
 | Testing | Pytest |
 | API documentation | FastAPI Swagger/OpenAPI |
-| Deployment | Google Cloud Run |
-| Frontend hosting | Firebase Hosting |
-| Recording storage | Cloud storage |
+| Monitoring | Google Cloud monitoring and logging |
 
-**Frontend baseline:** Angular 19 standalone architecture with Tailwind CSS v4, aligned with the existing AciteCreatives website stack.
-
-Technology choices remain subject to implementation review and scalability requirements.
+The existing AciteCreatives platform provides the production integration baseline. Roundtable-specific services will extend this architecture.
 
 ---
 
-## 8. Current Prototype Implementation
+## 9. Current Prototype Implementation
 
 The GitHub repository contains the initial working backend prototype.
 
@@ -530,21 +610,24 @@ The prototype does not yet implement:
 - Production-grade source verification.
 - Dynamic specialist-agent discovery.
 - Persistent session storage.
+- Production Firebase integration.
 - User authentication.
 - Payment processing.
 - Booking and scheduling.
 - Recording generation and playback.
 - Live voice or video interaction.
-- Angular frontend and dashboards.
+- Roundtable integration into the existing Angular frontend.
 - T1, T2 and T3 commercial workflows.
 
 The prototype demonstrates the initial orchestration concept, not a production-ready platform.
 
 ---
 
-## 9. API Architecture
+## 10. API Architecture
 
 The backend exposes REST APIs through FastAPI.
+
+Roundtable-specific APIs will be deployed as Cloud Run services and consumed by the existing Angular application through structured JSON requests and responses.
 
 Initial responsibilities include:
 
@@ -573,7 +656,7 @@ Detailed endpoint definitions, schemas, authentication requirements and error co
 
 ---
 
-## 10. Testing and Quality Assurance
+## 11. Testing and Quality Assurance
 
 Testing must cover:
 
@@ -588,7 +671,9 @@ Testing must cover:
 - Multi-round deliberation.
 - Failure handling.
 - API request and response contracts.
-- Frontend/backend integration.
+- Angular and backend integration.
+- JSON request and response compatibility.
+- Cloud Run service integration.
 - Access control.
 - Public/private data separation.
 - Payment and booking workflows.
@@ -597,19 +682,23 @@ Testing must cover:
 
 All critical workflows must have automated acceptance tests.
 
+Existing AciteCreatives production services must remain operational during Roundtable integration.
+
 ---
 
-## 11. Development Strategy
+## 12. Development Strategy
 
-The existing prototype is the initial technical foundation.
+The existing AciteCreatives production application and the Roundtable backend prototype are the starting points.
 
-The complete commercial platform is intended to be developed through a structured software engineering engagement.
+The complete commercial Roundtable service is intended to be developed through a structured software engineering engagement.
 
 Development should be divided into independently testable phases with:
 
 - Defined requirements.
 - Architecture and interface specifications.
-- Implementation deliverables.
+- Integration with the existing Angular application.
+- Cloud Run backend service implementation.
+- Python agent and orchestration implementation.
 - Automated tests.
 - Acceptance criteria.
 - Technical documentation.
@@ -619,7 +708,7 @@ The detailed product requirements, API specifications and acceptance criteria wi
 
 ---
 
-## 12. Future Architecture Evolution
+## 13. Future Architecture Evolution
 
 Potential future capabilities include:
 
@@ -634,4 +723,4 @@ Potential future capabilities include:
 - Advanced recording and presentation capabilities.
 - Enterprise and multi-tenant support.
 
-The architecture should allow these capabilities to be added without redesigning the core orchestration engine.
+The architecture should allow these capabilities to be added without redesigning the existing AciteCreatives application or the core Roundtable orchestration engine.
