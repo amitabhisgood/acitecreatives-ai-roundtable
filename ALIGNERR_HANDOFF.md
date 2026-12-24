@@ -10,9 +10,9 @@
 
 ## 1. Project Overview
 
-AciteCreatives AI Roundtable is a multi-agent AI platform designed to simulate structured business discussions involving specialized AI agents.
+AciteCreatives AI Roundtable is a multi-agent AI platform designed to simulate structured business discussions involving specialised AI agents.
 
-Instead of relying on a single chatbot, the platform brings together multiple AI personas with distinct responsibilities. These agents research, analyze, challenge assumptions, evaluate risks and synthesize recommendations through structured deliberation.
+Instead of relying on a single chatbot, the platform brings together multiple AI personas with distinct responsibilities. These agents research, analyse, challenge assumptions, evaluate risks and synthesise recommendations through structured deliberation.
 
 The platform is designed around three commercial service tiers:
 
@@ -26,18 +26,21 @@ The target market is Indian MSMEs, entrepreneurs and business professionals, wit
 
 ## 2. Product Vision
 
-Build an AI-powered virtual business advisory environment where multiple specialized agents can deliberate on business topics and produce structured, evidence-aware outcomes.
+Build an AI-powered virtual business advisory environment where multiple autonomous, specialised agents can deliberate on business topics and produce structured, evidence-aware outcomes.
 
 The intended experience should feel like observing a discussion among specialists rather than receiving a generic chatbot response.
 
 The platform should support:
 
 - Multiple AI agents with distinct personas and responsibilities.
+- Autonomous and dynamic agent behaviour.
 - Structured multi-round deliberation.
 - Industry-specific specialist agents.
+- Contextual memory and knowledge retention.
+- Dynamic agent-to-agent communication.
 - Research using relevant external sources.
 - Evidence attribution and hypothesis identification.
-- Synthesized conclusions and recommendations.
+- Synthesised conclusions and recommendations.
 - Audio-enabled agent personas.
 - Public and private roundtable experiences.
 - Commercial service tiers and paid add-ons.
@@ -74,6 +77,9 @@ The current prototype is a foundation, not a production platform.
 In particular:
 
 - The current orchestrator performs an initial agent sequence, not the complete planned multi-round deliberation workflow.
+- Agents do not yet have full autonomous decision-making capabilities.
+- Persistent agent-specific and shared contextual memory are not implemented.
+- Dynamic inter-agent communication beyond the current orchestrated execution flow is not implemented.
 - Live external research and source verification are not fully implemented.
 - Evidence validation is currently basic.
 - Authentication and authorization are not implemented.
@@ -81,6 +87,7 @@ In particular:
 - Payments, booking, scheduling and recordings are not implemented.
 - No production user dashboard or administration interface exists.
 - Voice, video and persona presentation are not implemented.
+- Angular frontend is not yet implemented.
 - T1, T2 and T3 commercial workflows are not yet implemented.
 
 The engineering team should use the existing prototype as a starting point and assess its suitability before extending or restructuring it.
@@ -110,24 +117,137 @@ Examples include:
 
 The architecture should allow new specialist agents to be added without rewriting the core orchestration engine.
 
-## 5. Expected Deliberation Workflow
+## 5. Autonomous Agent Requirements
+
+Autonomous, dynamic agents are a fundamental product requirement.
+
+Each agent is intended to be a software unit with a specialised role, an LLM connection and access to relevant contextual memory.
+
+The agent's contributions must be generated dynamically at runtime rather than relying on hardcoded discussion statements or responses.
+
+### 5.1 Agent Capabilities
+
+Each agent should support:
+
+1. **Role-based execution:** Understand and operate within its assigned specialist responsibility.
+2. **Independent analysis:** Analyse available information and generate its own findings.
+3. **Dynamic decision-making:** Determine what further analysis, information or clarification is needed.
+4. **Contextual memory:** Access relevant previous findings, discussion history and business context.
+5. **Inter-agent communication:** Exchange structured messages, questions, evidence and challenges with other agents.
+6. **Adaptive behaviour:** Modify subsequent contributions in response to new information and challenges.
+7. **Goal-oriented execution:** Work towards the assigned roundtable objective.
+8. **Evidence awareness:** Preserve source attribution and uncertainty when communicating findings.
+
+### 5.2 Agent Memory
+
+The memory architecture should provide:
+
+- Agent-specific working memory.
+- Shared roundtable context.
+- Session history.
+- Relevant previous findings.
+- Retrieval of approved business knowledge.
+- Controlled persistence and retention.
+- Privacy-aware separation of client information.
+
+Memory should support continuity across deliberation rounds and, where appropriate, subsequent sessions.
+
+### 5.3 Agent Communication
+
+Agents must be able to communicate through structured messages coordinated by the Roundtable Orchestrator.
+
+Communication should support:
+
+- Sharing findings.
+- Asking questions.
+- Challenging conclusions.
+- Requesting further analysis.
+- Providing supporting evidence.
+- Identifying disagreements.
+- Updating previous conclusions.
+
+The communication mechanism should not be limited to a fixed sequence of predetermined agent calls.
+
+### 5.4 Autonomous Decision-Making
+
+Agents should be able to determine their next appropriate analytical action based on:
+
+- The assigned topic.
+- Their specialist role.
+- Available contextual information.
+- Findings from other agents.
+- Identified evidence gaps.
+- Unresolved disagreements.
+- Roundtable objectives.
+
+The orchestrator supervises execution, resource allocation, communication and termination conditions.
+
+The system should support configurable limits to prevent uncontrolled agent execution.
+
+## 6. Roundtable Orchestrator — Agent Manager
+
+The Roundtable Orchestrator is the central coordination component and acts as the Agent Manager.
+
+Its responsibilities include:
+
+- Managing agent registration and selection.
+- Coordinating agent execution.
+- Facilitating agent-to-agent communication.
+- Maintaining shared discussion context.
+- Managing memory access.
+- Tracking deliberation progress.
+- Identifying unresolved issues.
+- Managing additional analysis requests.
+- Monitoring execution limits.
+- Coordinating final synthesis.
+- Maintaining execution records.
+
+### User Participation
+
+The orchestrator also manages interaction with users where the service tier permits it.
+
+**T1 — Discover:**
+
+- Registered ticket holders can watch the public roundtable.
+- Audience participation is not included.
+
+**T2 — Showcase:**
+
+- The topic initiator provides business and project context during onboarding.
+- The orchestrator coordinates the facilitator-led interview and captures the relevant information.
+- Public discussion focuses on the broader sector topic and incorporates the member's business as a case study.
+
+**T3 — Decide:**
+
+- The orchestrator coordinates the client onboarding process.
+- The AI facilitator collects and validates business context.
+- Client participation during deliberation is available as an optional paid add-on.
+- The orchestrator manages that interaction when purchased.
+
+The orchestrator should track participation and interaction depth where relevant to T2 and T3 workflows.
+
+## 7. Expected Deliberation Workflow
 
 The intended AI execution workflow is:
 
 1. Receive the approved roundtable topic and business context.
 2. Select the relevant core and specialist agents.
-3. Allow agents to conduct their initial analysis.
-4. Share relevant findings between agents.
-5. Conduct multiple rounds of review, challenge and refinement.
-6. Identify contradictions, unsupported claims and missing evidence.
-7. Validate evidence status and preserve source provenance.
-8. Produce a final synthesized output.
-9. Store the execution record and associated evidence.
-10. Make the output available through the relevant tier's presentation workflow.
+3. Load the appropriate shared and agent-specific context.
+4. Allow agents to conduct their initial analysis.
+5. Share relevant findings between agents.
+6. Allow agents to evaluate findings and determine further analytical actions.
+7. Conduct multiple rounds of review, challenge and refinement.
+8. Identify contradictions, unsupported claims and missing evidence.
+9. Request additional analysis where necessary.
+10. Validate evidence status and preserve source provenance.
+11. Continue deliberation until configured completion conditions are met.
+12. Produce a final synthesised output.
+13. Store the execution record, contextual memory and associated evidence.
+14. Make the output available through the relevant tier's presentation workflow.
 
-The number of deliberation rounds and agent composition should be configurable.
+The number of deliberation rounds, agent composition and termination conditions should be configurable.
 
-## 6. Product Development Scope
+## 8. Product Development Scope
 
 ### T1 — Discover
 
@@ -201,30 +321,45 @@ A separately priced deliverable containing:
 
 These add-ons are optional and are not part of the standard T3 package.
 
-## 7. Expected Engineering Deliverables
+## 9. Expected Engineering Deliverables
 
 The development engagement should cover the following areas.
 
-### A. Backend and AI Engine
+### A. Frontend — Angular
+
+**Required technology: Angular with Tailwind CSS.**
+
+The frontend must be developed as a responsive web application.
+
+Expected deliverables:
+
+- Angular application architecture.
+- User registration and authentication interfaces.
+- User dashboards.
+- T1, T2 and T3 service interfaces.
+- Roundtable commissioning and onboarding.
+- Business Brief review and approval interface.
+- Payment and booking interfaces.
+- Roundtable viewing experience.
+- Recording access.
+- Administration interface.
+- Agent discussion presentation interface.
+
+The frontend should communicate with the backend using REST APIs and JSON.
+
+### B. Backend and AI Engine
 
 - Production-ready agent architecture.
+- Autonomous agent execution.
 - Multi-round deliberation orchestration.
 - Specialist-agent registration and configuration.
+- Dynamic agent-to-agent communication.
+- Agent-specific and shared contextual memory.
 - Provider-neutral LLM integration.
 - Live research integration.
 - Evidence provenance and validation.
 - Structured output generation.
 - Error handling, retries and execution logging.
-
-### B. Frontend
-
-- Responsive user interface.
-- User registration and authentication.
-- User dashboards.
-- T1, T2 and T3 service interfaces.
-- Roundtable viewing experience.
-- Recording access.
-- Administration interface.
 
 ### C. Business Workflows
 
@@ -255,20 +390,48 @@ The development engagement should cover the following areas.
 - Backup and recovery.
 - Security and privacy controls.
 
-## 8. Engineering Expectations
+## 10. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | Angular |
+| Frontend styling | Tailwind CSS |
+| Frontend/backend communication | REST APIs, JSON |
+| Backend | Python, FastAPI |
+| Data validation | Pydantic |
+| AI orchestration | Custom Python multi-agent framework |
+| LLM integration | Provider-neutral adapter |
+| Initial LLM providers | Mock, Google Gemini |
+| Agent memory | Firestore-backed contextual memory |
+| Authentication | Firebase Authentication |
+| Persistence | Firestore |
+| Testing | Pytest |
+| API documentation | FastAPI Swagger/OpenAPI |
+| Deployment | Google Cloud Run |
+| Frontend hosting | Firebase Hosting |
+| Recording storage | Cloud storage |
+
+The existing backend prototype uses Python, FastAPI and Pydantic. The Angular frontend and remaining production infrastructure are planned development deliverables.
+
+Final technical choices should be confirmed during architecture review.
+
+## 11. Engineering Expectations
 
 The implementation should follow these principles:
 
 1. **Modular architecture:** Keep agents, orchestration, APIs, business workflows and presentation layers independently maintainable.
 2. **Provider neutrality:** Avoid hard dependency on one LLM provider.
-3. **Extensibility:** New agents, industries and service tiers should be configurable.
-4. **Evidence integrity:** Preserve source references and distinguish verified information from AI-generated hypotheses.
-5. **Privacy:** Enforce strict separation between private T3 sessions and public T1/T2 content.
-6. **Scalability:** Support asynchronous AI execution and concurrent sessions.
-7. **Testability:** Provide automated tests for critical workflows.
-8. **Maintainability:** Deliver clear code, documentation and deployment instructions.
+3. **Autonomy:** Implement dynamic agent behaviour rather than hardcoded discussion sequences.
+4. **Memory:** Provide contextual memory and appropriate persistence for agents.
+5. **Communication:** Support structured dynamic communication between agents.
+6. **Extensibility:** New agents, industries and service tiers should be configurable.
+7. **Evidence integrity:** Preserve source references and distinguish verified information from AI-generated hypotheses.
+8. **Privacy:** Enforce strict separation between private T3 sessions and public T1/T2 content.
+9. **Scalability:** Support asynchronous AI execution and concurrent sessions.
+10. **Testability:** Provide automated tests for critical workflows.
+11. **Maintainability:** Deliver clear code, documentation and deployment instructions.
 
-## 9. Existing Project Documentation
+## 12. Existing Project Documentation
 
 The repository includes the following specifications:
 
@@ -285,28 +448,31 @@ These documents should be reviewed together before implementation.
 
 Where a requirement is marked TBD or remains undecided, the engineering team should seek product-owner approval rather than assume a commercial or operational policy.
 
-## 10. Suggested Development Phases
+## 13. Suggested Development Phases
 
 | Phase | Scope |
 |---|---|
 | 1 | Review existing prototype and finalize technical architecture |
-| 2 | Complete multi-agent orchestration and research capabilities |
-| 3 | Build platform foundation, authentication and persistence |
-| 4 | Implement T1 workflows |
-| 5 | Implement T2 workflows |
-| 6 | Implement T3 workflows |
-| 7 | Implement audio, recording and presentation capabilities |
-| 8 | Integrate optional paid add-ons |
-| 9 | Testing, security, deployment and production handover |
+| 2 | Implement autonomous agents, contextual memory and dynamic communication |
+| 3 | Complete multi-round orchestration and research capabilities |
+| 4 | Build Angular frontend, authentication and persistence |
+| 5 | Implement T1 workflows |
+| 6 | Implement T2 workflows |
+| 7 | Implement T3 workflows |
+| 8 | Implement audio, recording and presentation capabilities |
+| 9 | Integrate optional paid add-ons |
+| 10 | Testing, security, deployment and production handover |
 
 The final sequencing should be agreed with the engineering team.
 
-## 11. Definition of Successful Handover
+## 14. Definition of Successful Handover
 
 The engagement is considered successfully delivered when:
 
 - The agreed T1, T2 and T3 requirements are implemented.
-- The core multi-agent engine supports configurable multi-round deliberation.
+- The Angular frontend is integrated with the backend.
+- The core multi-agent engine supports configurable autonomous multi-round deliberation.
+- Agents support contextual memory and dynamic communication.
 - Evidence and source attribution requirements are met.
 - All critical user journeys pass acceptance testing.
 - Private-session access controls are verified.
@@ -317,7 +483,7 @@ The engagement is considered successfully delivered when:
 
 The detailed pass/fail conditions are defined in `ACCEPTANCE_CRITERIA.md`.
 
-## 12. Scope and Commercial Decisions
+## 15. Scope and Commercial Decisions
 
 The following items require product-owner confirmation before final implementation:
 
@@ -333,25 +499,8 @@ The following items require product-owner confirmation before final implementati
 
 These decisions should be documented and incorporated into the development plan.
 
-## 13. Project Ownership and Communication
+## 16. Project Ownership and Communication
 
 **Product:** AciteCreatives AI Roundtable  
 **Owner:** AciteCreatives  
-**Repository:** https://github.com/amitabhisgood/acitecreatives-ai-roundtable
-
-The product owner will provide product direction, clarify requirements and approve material changes in scope.
-
-The engineering team is expected to provide:
-
-- Technical implementation proposals.
-- Development milestones.
-- Progress demonstrations.
-- Test evidence.
-- Documentation.
-- Final source-code and deployment handover.
-
-Major requirements, scope changes and delivery decisions should be documented in writing.
-
----
-
-**End of Handoff Document**
+**Repository
