@@ -8,6 +8,8 @@ AciteCreatives AI Roundtable brings specialised AI agents together to research, 
 
 The platform is designed for Indian MSMEs, entrepreneurs and business professionals.
 
+Its objective is to move beyond conventional single-LLM interactions towards a collaborative system of autonomous, dynamic AI agents.
+
 ## Three-Tier Service Model
 
 | Tier | Service | Description |
@@ -29,7 +31,21 @@ Four permanent core agents form the foundation:
 
 Industry-specific specialist agents can be added dynamically according to the topic and business context.
 
-The intended architecture supports multi-round deliberation, shared context, evidence attribution and structured synthesis.
+### Autonomous Agent Vision
+
+Each agent is intended to operate as a dynamic software unit with:
+
+- A specialised role and responsibility.
+- LLM connectivity through a provider-neutral interface.
+- Contextual memory.
+- Dynamic runtime-generated contributions.
+- Structured communication with other agents.
+- Ability to respond to challenges and new findings.
+- Adaptive participation across deliberation rounds.
+
+The Roundtable Orchestrator acts as the Agent Manager, coordinating agent communication, execution, contextual information and overall discussion progress.
+
+These capabilities define the intended production architecture. The current prototype implements role-based agents and initial LLM-driven orchestration. Full autonomy, persistent memory and adaptive multi-round collaboration remain development requirements.
 
 ## Evidence and Research Principles
 
@@ -44,6 +60,7 @@ The intended architecture supports multi-round deliberation, shared context, evi
 An initial Python backend prototype has been developed.
 
 **Implemented:**
+
 - FastAPI backend and roundtable execution API.
 - Four core agent classes.
 - Structured Pydantic input and output models.
@@ -54,29 +71,38 @@ An initial Python backend prototype has been developed.
 - Automated pytest test suite.
 
 **Still under development:**
-- Complete multi-round agent deliberation.
+
+- Autonomous multi-round agent deliberation.
+- Persistent contextual and agent-specific memory.
+- Dynamic inter-agent communication and adaptive decision-making.
 - Live external research and source verification.
 - Production database and persistence.
 - Authentication and user management.
+- Angular frontend and dashboards.
 - T1, T2 and T3 commercial workflows.
 - Payments, scheduling and booking.
 - Audio personas, live presentation and recording.
 - Administration dashboard and production deployment.
 
-The current repository contains a working prototype and product specifications, not a completed production platform.
+The current repository contains a working backend prototype and product specifications, not a completed production platform.
 
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Backend | Python, FastAPI |
-| AI orchestration | Modular multi-agent architecture |
-| Data validation | Pydantic |
-| LLM integration | Provider-neutral interface, Gemini provider |
-| Testing | Pytest |
-| Planned frontend | Angular, Tailwind CSS |
-| Planned authentication and persistence | Firebase |
-| Planned deployment | Google Cloud Run |
+| Component | Technology | Status |
+|---|---|---|
+| Frontend | Angular, Tailwind CSS | Planned |
+| Frontend/backend communication | REST APIs, JSON | Planned |
+| Backend | Python, FastAPI | Implemented |
+| AI orchestration | Modular multi-agent architecture | Initial implementation |
+| Data validation | Pydantic | Implemented |
+| LLM integration | Provider-neutral interface | Implemented |
+| Initial LLM providers | Mock, Google Gemini | Implemented |
+| Agent memory | Contextual memory architecture | Planned |
+| Testing | Pytest | Implemented |
+| Authentication | Firebase Authentication | Planned |
+| Persistence | Firestore | Planned |
+| Deployment | Google Cloud Run | Planned |
+| Frontend hosting | Firebase Hosting | Planned |
 
 The final production architecture and infrastructure remain subject to engineering review.
 
@@ -139,7 +165,7 @@ http://127.0.0.1:8000/docs
 
 ## Long-Term Objective
 
-Build an extensible AI collaboration platform that brings specialised agents together in structured, evidence-aware deliberations to support better business decisions.
+Build an extensible AI collaboration platform that brings autonomous, specialised agents together in structured, evidence-aware deliberations to support better business decisions.
 
 ---
 
