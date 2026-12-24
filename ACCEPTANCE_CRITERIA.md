@@ -395,15 +395,22 @@ The delivered package must include:
 
 ### 8.1 Frontend Technology
 
-The production frontend must meet the following requirements:
+The Roundtable frontend must integrate with the existing AciteCreatives production application at https://www.acitecreatives.com/.
+
+Requirements:
 
 - **Framework:** Angular 19.
-- **Architecture:** Angular standalone application architecture using standalone components, directives and pipes.
+- **Architecture:** Existing Angular standalone application architecture, using standalone components, directives and pipes.
 - **Styling:** Tailwind CSS v4.
 - **Language:** TypeScript compatible with the selected Angular 19 release.
 - **Communication:** Documented REST APIs using JSON.
-- **Build:** Angular production build must complete successfully.
+- **Integration:** Roundtable functionality must be accessible through a new menu entry in the existing AciteCreatives application.
+- **Build:** The integrated Angular application must complete a successful production build.
 - **Dependency management:** Compatible dependency versions must be recorded in package manifests and lockfiles.
+
+The Roundtable must not be developed as an independent frontend application or deployed separately unless explicitly approved by the product owner.
+
+The existing application's Angular version and established architecture must be preserved.
 
 The frontend must not substitute another major Angular version or Tailwind CSS major version without product-owner approval.
 
@@ -451,22 +458,54 @@ The frontend must not substitute another major Angular version or Tailwind CSS m
 7. Verify that forms, navigation, dashboards and roundtable presentation remain usable at those sizes.
 8. Verify that the frontend does not expose backend credentials or private configuration.
 
-### 8.5 Frontend Integration
+### 8.5 Frontend Integration with Existing AciteCreatives Application
 
-- Angular services communicate with the appropriate backend endpoints.
-- API responses and errors are handled consistently.
-- Authentication state is managed correctly.
-- Protected routes are restricted to authorized users.
-- Backend authorization remains authoritative.
-- Frontend state remains consistent with payment, booking and roundtable session status.
+The Roundtable must be integrated into the existing AciteCreatives production application.
+
+Requirements:
+
+- Add a Roundtable menu entry to the existing application navigation.
+- Implement Roundtable screens and workflows within the existing Angular 19 application.
+- Reuse existing application conventions, shared components and services where appropriate.
+- Preserve all existing application functionality.
+- Avoid breaking existing routes, authentication, navigation or services.
+- Integrate with existing Google Cloud Run services using the established JSON request/response communication pattern.
+- Provide documented JSON APIs for Roundtable-specific backend operations.
+- Connect Angular services to the appropriate Roundtable backend endpoints.
+- Python/FastAPI agent and orchestration services must be deployable behind Google Cloud Run.
+- The frontend must communicate with these services through documented APIs rather than directly accessing Python services or exposing service credentials.
+- Reuse existing Firebase and Google Cloud infrastructure where appropriate, subject to engineering review.
+- Authentication, persistence and storage integrations must respect the existing application's security and data-access arrangements.
+- Existing production services and deployments must remain operational throughout development and integration.
+
+A separate Angular application, independent frontend hosting arrangement or replacement of existing production infrastructure requires explicit product-owner approval.
 
 **Acceptance tests:**
 
-- Verify successful and failed API response handling.
-- Verify protected-route behaviour for different user roles.
-- Verify that unauthorized users cannot gain access by bypassing frontend navigation.
-- Verify that the interface reflects actual backend session and payment status.
-- Verify that API contracts and frontend service implementations remain consistent.
+1. Verify that the Roundtable appears as a new menu entry in the existing AciteCreatives application.
+2. Verify that the Roundtable opens within the existing application.
+3. Verify that existing application navigation and functionality continue to work.
+4. Verify that existing Angular routes and services are not broken.
+5. Verify successful JSON communication between Angular and Roundtable backend APIs.
+6. Verify that Python/FastAPI services are accessed through the approved Cloud Run service architecture.
+7. Verify that API failures are handled without disrupting unrelated application functionality.
+8. Verify that authentication and authorization follow the approved integration design.
+9. Verify that no backend credentials or private configuration are exposed in frontend code.
+10. Verify that the integrated application completes a successful production build.
+11. Verify that existing production services remain operational after integration.
+
+### 8.6 Existing Infrastructure Compatibility
+
+The implementation must account for the existing AciteCreatives infrastructure.
+
+- Existing Angular 19 frontend architecture is the integration baseline.
+- Existing Google Cloud Run services use JSON-based request and response processing.
+- Roundtable backend services must follow the approved Cloud Run integration approach.
+- Firebase services may be reused where appropriate.
+- Any proposed changes to existing infrastructure must be documented and approved.
+- Existing production configuration, services and application behaviour must not be replaced without approval.
+
+**Acceptance test:** Demonstrate successful Roundtable integration alongside the existing application and verify that existing production functionality remains operational.
 
 ## 9. Administration
 
@@ -568,7 +607,7 @@ The platform must be deployable from the delivered source code and documentation
 |---|---|
 | M1 — Foundation | Authentication, roles, database, core APIs and deployment foundation pass tests. |
 | M2 — AI Engine | Core agents, specialist-agent support, autonomous behaviour, persistent memory, dynamic communication, multi-round orchestration and evidence handling pass tests. |
-| M3 — Frontend | Angular 19 standalone application, Tailwind CSS v4 styling, backend integration and responsive user journeys pass tests. |
+| M3 — Frontend Integration | Angular 19 standalone architecture, Tailwind CSS v4, Roundtable menu integration into the existing AciteCreatives application, Cloud Run JSON API integration and responsive user journeys pass tests without disrupting existing functionality. |
 | M4 — T1 | Public roundtable creation, ticketing, viewing and recording access pass tests. |
 | M5 — T2 | Sponsored roundtable commissioning, project integration, promotion workflow and recording access pass tests. |
 | M6 — T3 | Private commissioning, Business Brief approval, payment, scheduling, deliberation, viewing and recording pass tests. |
@@ -584,7 +623,7 @@ The platform is considered ready for final acceptance when:
 1. All agreed Must requirements are implemented.
 2. T1, T2 and T3 critical user journeys pass end-to-end testing.
 3. AI agent orchestration, autonomy, memory, communication and evidence-handling requirements pass testing.
-4. Angular 19 standalone frontend and backend integration requirements pass testing.
+4. Angular 19 frontend integration into the existing AciteCreatives application, including menu navigation, Cloud Run API communication and preservation of existing functionality, passes testing.
 5. Tailwind CSS v4 integration and responsive styling requirements pass testing.
 6. Security and privacy requirements pass verification.
 7. No unresolved critical or high-severity defects remain.
