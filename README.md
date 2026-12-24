@@ -78,7 +78,7 @@ An initial Python backend prototype has been developed.
 - Live external research and source verification.
 - Production database and persistence.
 - Authentication and user management.
-- Angular frontend and dashboards.
+- Angular 19 frontend and dashboards.
 - T1, T2 and T3 commercial workflows.
 - Payments, scheduling and booking.
 - Audio personas, live presentation and recording.
@@ -90,7 +90,8 @@ The current repository contains a working backend prototype and product specific
 
 | Component | Technology | Status |
 |---|---|---|
-| Frontend | Angular, Tailwind CSS | Planned |
+| Frontend framework | Angular 19, standalone architecture | Planned |
+| Frontend styling | Tailwind CSS v4 | Planned |
 | Frontend/backend communication | REST APIs, JSON | Planned |
 | Backend | Python, FastAPI | Implemented |
 | AI orchestration | Modular multi-agent architecture | Initial implementation |
@@ -103,6 +104,8 @@ The current repository contains a working backend prototype and product specific
 | Persistence | Firestore | Planned |
 | Deployment | Google Cloud Run | Planned |
 | Frontend hosting | Firebase Hosting | Planned |
+
+**Frontend baseline:** Angular 19 standalone architecture, aligned with the existing AciteCreatives website technology stack.
 
 The final production architecture and infrastructure remain subject to engineering review.
 
