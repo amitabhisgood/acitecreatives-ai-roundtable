@@ -2,17 +2,28 @@
 
 ## 1. Purpose
 
-This document defines the communication, execution, collaboration and evidence-handling standards for AI agents operating within the AciteCreatives AI Roundtable platform.
+This document defines the communication, execution, collaboration, memory and evidence-handling standards for AI agents operating within the AciteCreatives AI Roundtable platform.
 
-The protocol ensures that agents work within clearly defined responsibilities, share structured information, challenge assumptions and produce traceable outcomes.
+The protocol ensures that agents operate as specialised, autonomous software units, collaborate dynamically, challenge assumptions, adapt their analysis and produce traceable outcomes.
 
 It applies to T1, T2 and T3 roundtables.
 
----
+The production architecture must support autonomous agent behaviour rather than relying exclusively on a fixed sequence of LLM calls.
 
 ## 2. Agent Architecture
 
 The platform uses four permanent core agents and dynamically selected specialist agents.
+
+Each agent is an independent software unit with:
+
+- A defined role and responsibilities.
+- An assigned objective.
+- An LLM connection through the provider-neutral integration layer.
+- Structured input and output interfaces.
+- Access to authorised contextual memory.
+- The ability to communicate with other participating agents.
+- The ability to evaluate findings and determine appropriate next actions.
+- The ability to revise its conclusions based on new information.
 
 ### 2.1 Core Agents
 
@@ -40,7 +51,27 @@ Examples:
 
 The orchestrator determines which specialists are relevant to each session.
 
----
+Specialist agents must implement the same core communication, memory, evidence and execution interfaces as permanent agents.
+
+### 2.3 Autonomous Agent Operation
+
+Agents must be capable of independently determining how to fulfil their assigned objectives within defined permissions.
+
+An agent may:
+
+- Analyse its assigned problem.
+- Identify missing information.
+- Request additional information or analysis.
+- Initiate communication with another relevant agent.
+- Challenge or question another agent's findings.
+- Request additional research.
+- Revise its analysis after receiving new information.
+- Determine whether its task is complete.
+- Report unresolved issues to the orchestrator.
+
+Agent behaviour must be generated dynamically at runtime. Responses and decisions must not depend exclusively on hardcoded discussion scripts or a predetermined sequence of messages.
+
+Autonomy operates within the agent's assigned role, session boundaries, permissions and execution limits.
 
 ## 3. Agent Responsibilities
 
@@ -53,6 +84,9 @@ Must:
 - Evaluate potential business implications.
 - Recommend strategic approaches.
 - Identify assumptions and dependencies.
+- Evaluate findings received from other agents.
+- Request further analysis when strategic decisions depend on missing information.
+- Revise strategic recommendations when new evidence changes the analysis.
 
 ### Research Agent
 
@@ -64,6 +98,9 @@ Must:
 - Provide source attribution for external factual claims.
 - Distinguish verified information from hypotheses.
 - Identify research limitations.
+- Respond to research requests from other agents.
+- Identify when further research is necessary.
+- Update findings when new or conflicting evidence emerges.
 
 ### Critic Agent
 
@@ -75,6 +112,8 @@ Must:
 - Evaluate the relevance and reliability of evidence.
 - Identify risks and unintended consequences.
 - Request further analysis where necessary.
+- Communicate challenges directly to relevant agents.
+- Evaluate revised findings.
 - Preserve legitimate disagreements.
 
 The Critic must not reject a recommendation merely because it differs from another agent's opinion.
@@ -90,10 +129,9 @@ Must:
 - Produce structured and coherent outputs.
 - Maintain evidence provenance.
 - Identify outstanding validation requirements.
+- Incorporate relevant revisions from subsequent deliberation rounds.
 
 The Synthesizer must not silently convert hypotheses into verified facts.
-
----
 
 ## 4. Standard Agent Input
 
@@ -115,6 +153,8 @@ The input should support the following fields:
 | previous_findings | Findings from previous agents or rounds |
 | previous_evidence | Evidence items and source information |
 | previous_feedback | Critic comments and unresolved issues |
+| memory_context | Relevant authorised memory retrieved for the task |
+| communication_history | Relevant previous agent messages |
 | round_number | Current deliberation round |
 | output_requirements | Expected response structure |
 
@@ -122,7 +162,7 @@ Fields may be optional depending on the agent and roundtable tier.
 
 For T3, only the approved Business Brief and authorised client information may be used as business context.
 
----
+Agents must receive only the information necessary and permitted for their assigned tasks.
 
 ## 5. Standard Agent Output
 
@@ -140,17 +180,135 @@ Every agent must return a structured response containing:
 | action_plan | Proposed actions where applicable |
 | executive_summary | Concise summary where applicable |
 | evidence | Supporting evidence and provenance |
+| next_actions | Proposed further actions |
+| communication_requests | Requests to other agents where applicable |
 | execution_status | Completion or failure status |
 
 The output must be machine-readable and conform to the defined data models.
 
 Agents must not return fabricated research references or claim that external research was conducted when it was not.
 
----
+## 6. Agent Memory Architecture
 
-## 6. Orchestration Workflow
+Memory is a core production requirement.
 
-The orchestrator controls the complete execution lifecycle.
+The platform must provide contextual memory so agents can retain, retrieve and use relevant information throughout a roundtable session and, where authorised, across sessions.
+
+### 6.1 Memory Types
+
+**Agent Working Memory**
+
+- Stores information relevant to an individual agent's current responsibilities.
+- Maintains its analysis, findings, assumptions and pending tasks.
+- Allows the agent to continue work without losing relevant context.
+
+**Shared Session Memory**
+
+- Maintains approved information shared by participating agents.
+- Stores important findings, evidence, decisions and unresolved questions.
+- Provides a common context for collaborative deliberation.
+
+**Session History**
+
+- Maintains the history of agent contributions.
+- Records messages, challenges, revisions and conclusions.
+- Allows agents to retrieve relevant earlier discussions.
+
+**Persistent Knowledge Memory**
+
+- Stores authorised information that can be reused across sessions.
+- May include approved knowledge, reusable research and relevant agent experience.
+- Must follow access, retention and privacy policies.
+
+### 6.2 Memory Operations
+
+Agents must be able to:
+
+1. Retrieve relevant information from authorised memory.
+2. Store new findings and useful information.
+3. Update earlier information when conclusions change.
+4. Distinguish current-session information from retained knowledge.
+5. Identify the origin of retrieved information.
+6. Ignore irrelevant or unauthorised memory.
+7. Use previous findings to improve subsequent analysis.
+
+Memory retrieval and updates must be available through defined interfaces rather than being dependent on manual prompt construction.
+
+### 6.3 Memory Isolation
+
+- T3 client information must remain isolated between clients.
+- Private T3 memory must never enter public T1 or T2 contexts without explicit authorisation.
+- Agent access to shared memory must follow session permissions.
+- Memory access and updates must be auditable.
+- Retention and deletion must follow configured policies.
+
+## 7. Dynamic Agent-to-Agent Communication
+
+Direct agent-to-agent communication is a core production requirement.
+
+Agents must be able to initiate and respond to messages during deliberation without requiring every exchange to be predetermined by the orchestrator.
+
+### 7.1 Supported Communication Types
+
+Agents may:
+
+- Share findings.
+- Ask questions.
+- Request clarification.
+- Request additional research.
+- Challenge assumptions.
+- Identify contradictions.
+- Request specialist input.
+- Present counterarguments.
+- Respond to criticism.
+- Submit revised conclusions.
+- Notify other agents that an assigned task is complete.
+
+### 7.2 Communication Message Structure
+
+Each message must support:
+
+| Field | Description |
+|---|---|
+| message_id | Unique message identifier |
+| roundtable_id | Associated roundtable |
+| session_id | Associated session |
+| sender_agent | Sending agent |
+| recipient_agent | Receiving agent or permitted group |
+| message_type | Question, finding, challenge, request, response or revision |
+| message_content | Message body |
+| evidence_references | Supporting evidence references |
+| related_finding_id | Related finding where applicable |
+| timestamp | Message creation time |
+| status | Pending, delivered, processed or failed |
+
+### 7.3 Communication Behaviour
+
+- Agents may initiate messages when their analysis requires collaboration.
+- Receiving agents must be able to interpret and respond to relevant messages.
+- Messages must be available to the appropriate session participants.
+- Agents must be able to incorporate relevant responses into their analysis.
+- Important exchanges must be retained in the session history.
+- The system must prevent unauthorised cross-session communication.
+- Communication must respect execution limits and avoid uncontrolled loops.
+
+### 7.4 Dynamic Collaboration Example
+
+A typical exchange may follow this pattern:
+
+1. Strategy Agent identifies a business opportunity.
+2. Strategy Agent asks Research Agent to investigate market demand.
+3. Research Agent supplies findings and evidence.
+4. Critic Agent challenges an assumption in the market analysis.
+5. Research Agent investigates the disputed point.
+6. Strategy Agent revises its recommendation based on the additional findings.
+7. Synthesizer incorporates the revised conclusions.
+
+This is an illustrative workflow, not a mandatory fixed execution sequence.
+
+## 8. Orchestration Workflow
+
+The Agent Manager / Roundtable Orchestrator controls the session lifecycle while allowing agents to make independent decisions and communicate dynamically.
 
 ### Stage 1 — Request Validation
 
@@ -164,19 +322,32 @@ The orchestrator controls the complete execution lifecycle.
 
 - Include the four permanent core agents.
 - Identify relevant specialist agents.
-- Assign responsibilities.
-- Avoid unnecessary duplication of agent roles.
+- Assign responsibilities and objectives.
+- Establish agent permissions.
+- Configure session execution limits.
+- Establish the permitted memory context.
 
-### Stage 3 — Initial Specialist Analysis
+### Stage 3 — Initial Analysis
 
+- Agents receive their assigned tasks.
 - Strategy Agent analyses the topic.
 - Research Agent investigates relevant information.
 - Selected specialists perform their assigned analysis.
-- All agents return structured outputs.
+- Agents retrieve relevant authorised memory.
+- Agents return structured outputs.
 
-### Stage 4 — Critical Review
+### Stage 4 — Autonomous Collaboration
 
-The Critic Agent receives:
+- Agents evaluate available findings.
+- Agents initiate relevant communications.
+- Agents request additional analysis where necessary.
+- Agents exchange evidence and challenges.
+- Agents update their working memory.
+- The orchestrator maintains shared session state.
+
+### Stage 5 — Critical Review
+
+The Critic Agent evaluates:
 
 - Specialist findings.
 - Recommendations.
@@ -184,26 +355,28 @@ The Critic Agent receives:
 - Risks.
 - Evidence items.
 - Source references.
+- Contradictions and missing information.
 
-It identifies gaps, contradictions and areas requiring further investigation.
+The Critic may communicate directly with relevant agents and request revisions or further investigation.
 
-### Stage 5 — Further Deliberation
+### Stage 6 — Further Deliberation
 
 Where necessary:
 
-- The orchestrator assigns additional tasks.
-- Relevant agents review the Critic's feedback.
+- Agents respond to challenges.
 - Agents revise or defend their findings.
+- Additional research is requested or initiated.
 - New evidence is incorporated.
+- Shared session memory is updated.
 - Unresolved disagreements are recorded.
 
 This process can repeat for multiple configured rounds.
 
-### Stage 6 — Final Synthesis
+### Stage 7 — Final Synthesis
 
 The Synthesizer receives the consolidated findings and produces the final structured outcome.
 
-### Stage 7 — Validation and Completion
+### Stage 8 — Validation and Completion
 
 The orchestrator:
 
@@ -211,12 +384,11 @@ The orchestrator:
 - Checks evidence provenance.
 - Confirms required sections are present.
 - Records unresolved validation requirements.
-- Stores execution records.
+- Stores execution and communication records.
+- Persists authorised memory updates.
 - Marks the roundtable execution as completed or incomplete.
 
----
-
-## 7. Multi-Round Deliberation Rules
+## 9. Multi-Round Deliberation Rules
 
 Multi-round deliberation is a core requirement of the production platform.
 
@@ -229,15 +401,18 @@ Agents may:
 - Revise earlier conclusions.
 - Introduce additional evidence.
 - Identify new risks.
+- Request additional analysis.
 - Maintain a disagreement where evidence remains inconclusive.
 
 The orchestrator must maintain:
 
 - Round number.
 - Agent contributions.
+- Agent messages.
 - Critic feedback.
 - Revised findings.
 - Evidence changes.
+- Memory updates.
 - Outstanding issues.
 - Execution status.
 
@@ -249,12 +424,11 @@ Deliberation may conclude when:
 2. Material criticisms have been addressed or documented.
 3. Required evidence checks have been performed.
 4. The configured maximum number of rounds has been reached.
+5. The orchestrator determines that further deliberation is not required under the configured completion criteria.
 
 The system must not imply that all disagreements have been resolved merely because the execution has terminated.
 
----
-
-## 8. Evidence and Provenance Protocol
+## 10. Evidence and Provenance Protocol
 
 Evidence integrity is mandatory.
 
@@ -293,12 +467,11 @@ A claim for which supporting information is incomplete, unavailable or insuffici
 - Flag outdated or inaccessible sources.
 - Preserve uncertainty where evidence is incomplete.
 - Record the origin of material findings.
+- Maintain evidence references when findings are revised or shared between agents.
 
 A source reference alone does not establish that a claim is correct. Evidence evaluation must consider the source and its relevance to the claim.
 
----
-
-## 9. Disagreement and Conflict Resolution
+## 11. Disagreement and Conflict Resolution
 
 Agents may produce conflicting findings or recommendations.
 
@@ -307,15 +480,14 @@ The protocol requires:
 1. Record the conflicting positions.
 2. Identify the underlying assumptions.
 3. Compare supporting evidence.
-4. Request further research where necessary.
-5. Allow agents to revise their conclusions.
-6. Preserve unresolved disagreements in the final synthesis.
+4. Allow direct communication between relevant agents.
+5. Request further research where necessary.
+6. Allow agents to revise their conclusions.
+7. Preserve unresolved disagreements in the final synthesis.
 
 The Synthesizer must not arbitrarily select one position without explaining the basis for doing so.
 
----
-
-## 10. Tier-Specific Context and Privacy Rules
+## 12. Tier-Specific Context and Privacy Rules
 
 ### T1 — Discover
 
@@ -340,11 +512,9 @@ The Synthesizer must not arbitrarily select one position without explaining the 
 - Do not reuse T3 content in T1 or T2.
 - Client participation during deliberation is available only through the separately purchased Interactive Roundtable add-on.
 
-The orchestrator must enforce tier-specific context and access restrictions.
+The orchestrator must enforce tier-specific context, memory and communication access restrictions.
 
----
-
-## 11. Error Handling and Recovery
+## 13. Error Handling and Recovery
 
 Every agent execution must have a recorded status.
 
@@ -367,12 +537,12 @@ Requirements:
 - Distinguish partial completion from successful completion.
 - Report unavailable or incomplete results.
 - Allow controlled recovery where technically possible.
+- Preserve relevant communication and memory records during recovery.
+- Prevent failed or incomplete agent responses from being treated as successful conclusions.
 
 The Synthesizer must not present an incomplete session as a fully completed roundtable.
 
----
-
-## 12. Traceability and Audit Requirements
+## 14. Traceability and Audit Requirements
 
 The platform must maintain an execution record containing:
 
@@ -386,14 +556,14 @@ The platform must maintain an execution record containing:
 - Execution timestamp.
 - Deliberation round.
 - Evidence references.
+- Memory operations and references.
+- Communication messages.
 - Execution status.
 - Error details, where applicable.
 
-These records support debugging, quality evaluation and auditability.
+These records support debugging, quality evaluation, auditability and reconstruction of the deliberation process.
 
----
-
-## 13. Output Quality Requirements
+## 15. Output Quality Requirements
 
 Final outputs must:
 
@@ -406,17 +576,52 @@ Final outputs must:
 - Avoid unsupported certainty.
 - Provide actionable recommendations where appropriate.
 - Preserve traceability to agent contributions.
+- Reflect material revisions made during deliberation.
 
 For T3, additional business strategy deliverables are generated only when the client purchases the Comprehensive Business Strategy Package.
 
----
+## 16. Technology and Implementation Requirements
 
-## 14. Future Protocol Extensions
+The production implementation must support:
+
+- Python-based backend agent components.
+- Provider-neutral LLM integration.
+- Structured agent interfaces and validation using Pydantic.
+- An Agent Manager / Roundtable Orchestrator.
+- Dynamic agent-to-agent messaging.
+- Agent-specific and shared contextual memory.
+- Persistent session and deliberation history.
+- Appropriate database and memory storage.
+- Angular frontend integration through REST APIs and JSON.
+- Tailwind CSS for frontend styling.
+- Authentication and session-level access control.
+- Automated testing of agent behaviour and collaboration.
+
+Technology choices for messaging infrastructure, memory retrieval and persistence may be proposed by the engineering team, subject to architectural approval.
+
+## 17. Testing and Acceptance Requirements
+
+The implementation must demonstrate:
+
+1. Each core agent can execute its assigned role.
+2. Specialist agents can be added through the defined interfaces.
+3. Agents can independently determine appropriate next actions.
+4. Agents can initiate and receive messages dynamically.
+5. Agents can challenge and revise earlier findings.
+6. Agents can retrieve and update authorised contextual memory.
+7. Shared session context is maintained across deliberation rounds.
+8. Private T3 memory remains isolated between clients.
+9. Evidence provenance survives agent communication and revisions.
+10. The orchestrator manages execution limits, failures and completion.
+11. The Synthesizer produces a traceable final outcome.
+12. Communication and execution history can be inspected for audit and debugging.
+
+The current prototype is not required to pass production acceptance tests for capabilities that have not yet been implemented. Its actual implementation status must be documented separately.
+
+## 18. Future Protocol Extensions
 
 Potential extensions include:
 
-- Agent-to-agent messaging.
-- Dynamic agent discovery.
 - Advanced debate and negotiation mechanisms.
 - Confidence and evidence-quality scoring.
 - Human facilitator intervention.
@@ -424,5 +629,6 @@ Potential extensions include:
 - Multilingual agent communication.
 - Agent performance benchmarking.
 - Continuous evaluation and improvement.
+- Advanced knowledge retrieval and learning mechanisms.
 
-These extensions must remain compatible with the core protocol and structured agent interfaces.
+These extensions must remain compatible with the core protocol, autonomous agent architecture, memory model and structured agent interfaces.
