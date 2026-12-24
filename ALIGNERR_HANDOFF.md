@@ -4,6 +4,7 @@
 **Project:** AciteCreatives AI Roundtable  
 **Repository:** https://github.com/amitabhisgood/acitecreatives-ai-roundtable  
 **Product owner:** AciteCreatives  
+**Existing production platform:** https://www.acitecreatives.com/  
 **Document purpose:** Engineering handoff and development scope
 
 ---
@@ -23,6 +24,18 @@ The platform is designed around three commercial service tiers:
 | T3 | Decide | Private, commissioned AI roundtables for individual clients |
 
 The target market is Indian MSMEs, entrepreneurs and business professionals, with scope for broader markets.
+
+### Existing AciteCreatives Platform
+
+AciteCreatives.com is the existing production application.
+
+Its frontend uses Angular 19, with an existing Google Cloud Run backend integration pattern and Firebase infrastructure.
+
+The current frontend-to-backend communication uses structured JSON requests and responses through Cloud Run services.
+
+The Roundtable service will be integrated into this existing application rather than developed as an unrelated standalone product.
+
+The planned integration includes a Roundtable menu entry, Angular-based user interfaces and additional Cloud Run services supporting Python-based AI functionality.
 
 ## 2. Product Vision
 
@@ -45,7 +58,75 @@ The platform should support:
 - Public and private roundtable experiences.
 - Commercial service tiers and paid add-ons.
 
-## 3. Current Prototype Status
+## 3. Existing Platform and Integration Architecture
+
+### 3.1 Existing Production Environment
+
+The existing AciteCreatives application provides the production integration baseline.
+
+| Component | Existing technology |
+|---|---|
+| Production website | AciteCreatives.com |
+| Frontend | Angular 19 |
+| Frontend architecture | Angular standalone architecture |
+| Backend service integration | Google Cloud Run |
+| Frontend/backend communication | REST-style service calls using JSON |
+| Supporting infrastructure | Firebase and Google Cloud |
+
+The existing application already follows a frontend-to-Cloud-Run service communication pattern.
+
+### 3.2 Roundtable Integration Strategy
+
+Roundtable will be introduced as an additional service within the existing AciteCreatives application.
+
+The planned integration includes:
+
+- A Roundtable menu entry in the existing Angular application.
+- Roundtable-specific Angular interfaces.
+- Integration with existing authentication and application services where appropriate.
+- Additional Cloud Run backend services.
+- Python-based FastAPI APIs and AI orchestration.
+- Structured JSON communication between Angular and backend services.
+- Firebase and Google Cloud infrastructure reuse where appropriate.
+
+The existing application and its current services must remain operational throughout development.
+
+### 3.3 Progressive Backend Extension
+
+The current application uses JSON-based Cloud Run service calls.
+
+Roundtable will extend this pattern by introducing Python-based backend processing.
+
+The intended flow is:
+
+1. Angular initiates a Roundtable request.
+2. Angular sends structured JSON to the appropriate Cloud Run service.
+3. Cloud Run invokes the relevant Python/FastAPI application logic.
+4. The Python application coordinates agents and LLM operations.
+5. The backend returns structured JSON.
+6. Angular displays the resulting information.
+
+Most Python-based agent and orchestration functionality will be accessed through Cloud Run services.
+
+Existing services should not be unnecessarily rewritten or replaced.
+
+### 3.4 Frontend Implementation Scope
+
+The existing Angular 19 production application is the frontend integration baseline.
+
+The Roundtable frontend should be implemented within the existing application architecture, subject to repository and deployment review.
+
+Required frontend baseline:
+
+- Angular 19.
+- Angular standalone architecture.
+- Tailwind CSS v4.
+
+The engineering team must assess the existing frontend repository and recommend the appropriate integration structure before implementation.
+
+A separate Angular application should not be created without product-owner approval.
+
+## 4. Current Roundtable Prototype Status
 
 An initial Python backend prototype has been developed.
 
@@ -82,19 +163,20 @@ In particular:
 - Dynamic inter-agent communication beyond the current orchestrated execution flow is not implemented.
 - Live external research and source verification are not fully implemented.
 - Evidence validation is currently basic.
-- Authentication and authorization are not implemented.
+- Production Firebase integration is not implemented in the Roundtable prototype.
+- Authentication and authorization are not implemented in the Roundtable prototype.
 - No production database persistence is implemented.
 - Payments, booking, scheduling and recordings are not implemented.
-- No production user dashboard or administration interface exists.
+- No Roundtable-specific user dashboard or administration interface exists.
 - Voice, video and persona presentation are not implemented.
-- Angular 19 frontend is not yet implemented.
+- Roundtable frontend integration into the existing Angular application is not implemented.
 - T1, T2 and T3 commercial workflows are not yet implemented.
 
 The engineering team should review the existing prototype and assess its suitability before extending or restructuring it.
 
 Existing functionality should be preserved where appropriate. Any proposed architectural replacement should be discussed with the product owner.
 
-## 4. Core Agent Architecture
+## 5. Core Agent Architecture
 
 The four permanent agents have the following responsibilities.
 
@@ -119,7 +201,7 @@ Examples include:
 
 The architecture should allow new specialist agents to be added without rewriting the core orchestration engine.
 
-## 5. Autonomous Agent Requirements
+## 6. Autonomous Agent Requirements
 
 Autonomous, dynamic agents are a fundamental product requirement.
 
@@ -127,7 +209,7 @@ Each agent is intended to be a software unit with a specialised role, an LLM con
 
 The agent's contributions must be generated dynamically at runtime rather than relying on hardcoded discussion statements or responses.
 
-### 5.1 Agent Capabilities
+### 6.1 Agent Capabilities
 
 Each agent should support:
 
@@ -140,7 +222,7 @@ Each agent should support:
 7. **Goal-oriented execution:** Work towards the assigned roundtable objective.
 8. **Evidence awareness:** Preserve source attribution and uncertainty when communicating findings.
 
-### 5.2 Agent Memory
+### 6.2 Agent Memory
 
 The memory architecture should provide:
 
@@ -154,7 +236,7 @@ The memory architecture should provide:
 
 Memory should support continuity across deliberation rounds and, where appropriate, subsequent sessions.
 
-### 5.3 Agent Communication
+### 6.3 Agent Communication
 
 Agents must be able to communicate through structured messages coordinated by the Roundtable Orchestrator.
 
@@ -170,7 +252,7 @@ Communication should support:
 
 The communication mechanism should not be limited to a fixed sequence of predetermined agent calls.
 
-### 5.4 Autonomous Decision-Making
+### 6.4 Autonomous Decision-Making
 
 Agents should be able to determine their next appropriate analytical action based on:
 
@@ -186,7 +268,7 @@ The orchestrator supervises execution, resource allocation, communication and te
 
 The system should support configurable limits to prevent uncontrolled agent execution.
 
-## 6. Roundtable Orchestrator — Agent Manager
+## 7. Roundtable Orchestrator — Agent Manager
 
 The Roundtable Orchestrator is the central coordination component and acts as the Agent Manager.
 
@@ -228,7 +310,7 @@ The orchestrator also manages interaction with users where the service tier perm
 
 The orchestrator should track participation and interaction depth where relevant to T2 and T3 workflows.
 
-## 7. Expected Deliberation Workflow
+## 8. Expected Deliberation Workflow
 
 The intended AI execution workflow is:
 
@@ -249,7 +331,7 @@ The intended AI execution workflow is:
 
 The number of deliberation rounds, agent composition and termination conditions should be configurable.
 
-## 8. Product Development Scope
+## 9. Product Development Scope
 
 ### T1 — Discover
 
@@ -323,24 +405,24 @@ A separately priced deliverable containing:
 
 These add-ons are optional and are not part of the standard T3 package.
 
-## 9. Expected Engineering Deliverables
+## 10. Expected Engineering Deliverables
 
 The development engagement should cover the following areas.
 
-### A. Frontend — Angular 19
+### A. Frontend — Existing Angular 19 Application
 
 **Required technology: Angular 19 with standalone architecture and Tailwind CSS v4.**
 
-The frontend must be developed as a responsive, modular web application.
-
-Angular 19 is the specified frontend baseline. Standalone components and Angular's standalone application architecture should be used rather than introducing a new NgModule-based architecture.
+The Roundtable frontend must be integrated into the existing AciteCreatives Angular application.
 
 Expected deliverables:
 
-- Angular 19 application architecture.
+- Review of the existing Angular application and its routing structure.
+- Roundtable menu integration.
+- Angular 19 standalone application architecture.
 - Standalone components, directives and pipes.
-- Application routing and navigation.
-- User registration and authentication interfaces.
+- Roundtable application routing and navigation.
+- Integration with existing authentication where appropriate.
 - User dashboards.
 - T1, T2 and T3 service interfaces.
 - Roundtable commissioning and onboarding.
@@ -353,11 +435,17 @@ Expected deliverables:
 - Responsive layouts for desktop, tablet and mobile.
 - Reusable UI components and consistent styling.
 
-The frontend should communicate with the backend using documented REST APIs and JSON.
+The existing Angular application's structure and functionality must be preserved.
+
+The frontend should communicate with backend services using documented REST APIs and JSON.
+
+A separate Angular application or independent deployment must not be introduced without product-owner approval.
 
 ### B. Backend and AI Engine
 
 - Production-ready agent architecture.
+- Python/FastAPI services.
+- Cloud Run deployment.
 - Autonomous agent execution.
 - Multi-round deliberation orchestration.
 - Specialist-agent registration and configuration.
@@ -366,7 +454,7 @@ The frontend should communicate with the backend using documented REST APIs and 
 - Provider-neutral LLM integration.
 - Live research integration.
 - Evidence provenance and validation.
-- Structured output generation.
+- Structured JSON output generation.
 - Error handling, retries and execution logging.
 
 ### C. Business Workflows
@@ -390,56 +478,62 @@ The frontend should communicate with the backend using documented REST APIs and 
 
 ### E. Production Infrastructure
 
+- Firebase and Google Cloud integration.
 - Database and persistence.
 - Secure authentication and authorization.
 - Payment integration.
-- Cloud deployment.
+- Cloud Run deployment.
 - Logging and monitoring.
 - Backup and recovery.
 - Security and privacy controls.
 
-## 10. Technology Stack
+## 11. Technology Stack
 
-The following is the specified technology baseline and proposed production stack. Final implementation details should be confirmed during architecture review.
+The following is the specified technology baseline and proposed production stack.
 
 | Component | Technology |
 |---|---|
-| Frontend framework | Angular 19 |
+| Existing production frontend | Angular 19 |
+| Roundtable frontend | Existing Angular 19 application |
 | Frontend architecture | Standalone components and standalone application architecture |
 | Frontend styling | Tailwind CSS v4 |
 | Frontend language | TypeScript |
 | Frontend/backend communication | REST APIs, JSON |
-| Backend | Python, FastAPI |
+| Existing cloud backend pattern | Google Cloud Run |
+| Roundtable backend | Python, FastAPI |
 | Data validation | Pydantic |
 | AI orchestration | Custom Python multi-agent framework |
 | LLM integration | Provider-neutral adapter |
 | Initial LLM providers | Mock, Google Gemini |
 | Agent memory | Firestore-backed contextual memory |
 | Authentication | Firebase Authentication |
-| Persistence | Firestore |
+| Persistence | Cloud Firestore |
 | Testing | Pytest and Angular testing tools |
 | API documentation | FastAPI Swagger/OpenAPI |
-| Deployment | Google Cloud Run |
-| Frontend hosting | Firebase Hosting |
-| Recording storage | Cloud storage |
+| Backend deployment | Google Cloud Run |
+| Existing frontend hosting | Firebase Hosting |
+| Recording storage | Google Cloud Storage |
 
 ### Technology and Version Requirements
 
 - Angular must use version 19 as the agreed frontend baseline.
+- The existing Angular application is the integration target.
 - Angular development should follow the standalone architecture.
 - Tailwind CSS must use the v4 configuration and integration approach.
 - Compatible TypeScript, Node.js and Angular CLI versions must be selected according to Angular 19 requirements.
 - Exact dependency versions should be recorded in project manifests and lockfiles.
-- Any proposed major framework upgrade or technology substitution requires product-owner approval.
+- Existing application dependencies and build configuration must be reviewed before modification.
+- Any proposed major framework upgrade, separate frontend deployment or technology substitution requires product-owner approval.
 
-The existing backend prototype uses Python, FastAPI and Pydantic. The Angular frontend and remaining production infrastructure are planned development deliverables.
+The existing backend prototype uses Python, FastAPI and Pydantic. The Roundtable-specific frontend and remaining production integrations are planned development deliverables.
 
-## 11. API and Integration Requirements
+## 12. API and Integration Requirements
 
 The frontend and backend should communicate through documented, versioned REST APIs.
 
 Expected requirements:
 
+- Follow the existing AciteCreatives Angular-to-Cloud-Run integration pattern.
 - Define API contracts before integrating major frontend workflows.
 - Use JSON request and response structures.
 - Provide consistent response and error formats.
@@ -450,10 +544,12 @@ Expected requirements:
 - Support appropriate timeout, retry and failure handling.
 - Keep LLM provider credentials and other secrets on the backend.
 - Avoid exposing private business information through public APIs.
+- Preserve existing application services and API behaviour.
+- Introduce Roundtable backend services without unnecessarily disrupting existing production functionality.
 
 The engineering team should provide API documentation and integration examples as part of the handover.
 
-## 12. Engineering Expectations
+## 13. Engineering Expectations
 
 The implementation should follow these principles:
 
@@ -470,8 +566,10 @@ The implementation should follow these principles:
 11. **Maintainability:** Deliver clear code, documentation and deployment instructions.
 12. **Frontend consistency:** Use Angular 19 standalone architecture and Tailwind CSS v4 consistently.
 13. **Configuration management:** Keep environment-specific settings and secrets outside committed source code.
+14. **Production continuity:** Preserve existing AciteCreatives services and application functionality.
+15. **Integration compatibility:** Follow the established Cloud Run and JSON communication pattern.
 
-## 13. Existing Project Documentation
+## 14. Existing Project Documentation
 
 The repository includes the following specifications:
 
@@ -488,31 +586,36 @@ These documents should be reviewed together before implementation.
 
 Where a requirement is marked TBD or remains undecided, the engineering team should seek product-owner approval rather than assume a commercial or operational policy.
 
-## 14. Suggested Development Phases
+## 15. Suggested Development Phases
 
 | Phase | Scope |
 |---|---|
-| 1 | Review existing prototype and finalize technical architecture |
-| 2 | Implement autonomous agents, contextual memory and dynamic communication |
-| 3 | Complete multi-round orchestration and research capabilities |
-| 4 | Build Angular 19 standalone frontend using Tailwind CSS v4 |
-| 5 | Implement authentication, persistence and API integration |
-| 6 | Implement T1 workflows |
-| 7 | Implement T2 workflows |
-| 8 | Implement T3 workflows |
-| 9 | Implement audio, recording and presentation capabilities |
-| 10 | Integrate optional paid add-ons |
-| 11 | Testing, security, deployment and production handover |
+| 1 | Review existing AciteCreatives Angular application, Cloud Run services and Python prototype |
+| 2 | Finalize integration architecture and API contracts |
+| 3 | Implement autonomous agents, contextual memory and dynamic communication |
+| 4 | Complete multi-round orchestration and research capabilities |
+| 5 | Integrate Roundtable interfaces into the existing Angular 19 application using Tailwind CSS v4 |
+| 6 | Implement authentication, persistence and API integration |
+| 7 | Implement T1 workflows |
+| 8 | Implement T2 workflows |
+| 9 | Implement T3 workflows |
+| 10 | Implement audio, recording and presentation capabilities |
+| 11 | Integrate optional paid add-ons |
+| 12 | Testing, security, deployment and production handover |
 
 The final sequencing should be agreed with the engineering team.
 
-## 15. Definition of Successful Handover
+## 16. Definition of Successful Handover
 
 The engagement is considered successfully delivered when:
 
 - The agreed T1, T2 and T3 requirements are implemented.
-- The Angular 19 standalone frontend is integrated with the backend.
+- Roundtable is integrated into the existing AciteCreatives Angular 19 application.
+- The Roundtable menu and navigation work correctly.
 - Tailwind CSS v4 is correctly integrated and used for frontend styling.
+- Existing production functionality remains operational.
+- Cloud Run backend services are integrated with the Angular frontend.
+- Python-based agent and orchestration services execute through the agreed backend architecture.
 - The core multi-agent engine supports configurable autonomous multi-round deliberation.
 - Agents support contextual memory and dynamic communication.
 - Evidence and source attribution requirements are met.
@@ -528,7 +631,7 @@ The engagement is considered successfully delivered when:
 
 The detailed pass/fail conditions are defined in `ACCEPTANCE_CRITERIA.md`.
 
-## 16. Scope and Commercial Decisions
+## 17. Scope and Commercial Decisions
 
 The following items require product-owner confirmation before final implementation:
 
@@ -540,14 +643,17 @@ The following items require product-owner confirmation before final implementati
 - T2 agent composition and presentation format.
 - Recording storage and retention implementation.
 - Numerical performance and availability targets.
-- Final cloud infrastructure and deployment configuration.
+- Final Cloud Run service boundaries and deployment configuration.
+- Exact Firebase service integration and data ownership.
+- Integration boundaries with existing AciteCreatives services.
 
 These decisions should be documented and incorporated into the development plan.
 
-## 17. Project Ownership and Communication
+## 18. Project Ownership and Communication
 
 **Product:** AciteCreatives AI Roundtable  
 **Owner:** AciteCreatives  
+**Existing production application:** https://www.acitecreatives.com/  
 **Repository:** https://github.com/amitabhisgood/acitecreatives-ai-roundtable
 
 The product owner will provide product direction, clarify requirements and approve material changes in scope.
