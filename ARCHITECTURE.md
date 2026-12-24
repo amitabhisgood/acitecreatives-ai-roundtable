@@ -49,7 +49,9 @@ The presentation layer provides the web interface for:
 - T3 private clients.
 - Platform administrators.
 
-**Technology: Angular and Tailwind CSS.**
+**Technology: Angular 19 (standalone architecture) and Tailwind CSS v4.**
+
+Angular 19 is the required frontend baseline, aligned with the existing AciteCreatives website technology stack.
 
 The Angular application will provide:
 
@@ -105,8 +107,6 @@ Responsibilities:
 - Produce the final synthesis.
 - Maintain execution traces.
 - Manage agent memory and contextual information.
-
-The orchestrator must remain independent of individual LLM providers.
 
 ### 3.4 Agent Layer
 
@@ -467,7 +467,8 @@ Agent memory and shared context must respect the same privacy boundaries.
 
 | Layer | Proposed technology |
 |---|---|
-| Frontend | Angular, Tailwind CSS |
+| Frontend framework | Angular 19, standalone architecture |
+| Frontend styling | Tailwind CSS v4 |
 | Frontend/backend communication | REST APIs, JSON |
 | Backend | Python, FastAPI |
 | Data validation | Pydantic |
@@ -482,6 +483,8 @@ Agent memory and shared context must respect the same privacy boundaries.
 | Deployment | Google Cloud Run |
 | Frontend hosting | Firebase Hosting |
 | Recording storage | Cloud storage |
+
+**Frontend baseline:** Angular 19 standalone architecture with Tailwind CSS v4, aligned with the existing AciteCreatives website stack.
 
 Technology choices remain subject to implementation review and scalability requirements.
 
