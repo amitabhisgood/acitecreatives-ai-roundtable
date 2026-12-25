@@ -29,7 +29,47 @@ Four permanent core agents form the foundation:
 - **Critic Agent:** Challenges assumptions, identifies contradictions and evaluates risks.
 - **Synthesizer Agent:** Consolidates deliberation into structured outcomes.
 
-Industry-specific specialist agents can be added dynamically according to the topic and business context.
+Industry-specific specialist agents are intended to be created dynamically according to the topic and business context.
+
+### Agent Management and Facilitation
+
+The intended production architecture includes three distinct components:
+
+**1. AI Facilitator**
+
+The AI Facilitator interacts with the registered user, particularly during T2 and T3 workflows. Its responsibilities include:
+
+- Understanding the user's topic and objectives through LLM-driven interaction.
+- Collecting relevant business information.
+- Preparing a structured Business Brief.
+- Identifying the specialist expertise required for the topic.
+- Recommending the appropriate specialist agents.
+
+**2. Agent Orchestrator (Agent Manager)**
+
+The Orchestrator coordinates the Roundtable workflow. Its responsibilities include:
+
+- Managing the participating agents.
+- Coordinating agent-to-agent communication.
+- Managing execution and deliberation rounds.
+- Integrating evidence validation.
+- Coordinating the Synthesizer.
+- Managing the overall discussion progress.
+
+**3. Evidence Validator**
+
+The Evidence Validator examines agent claims and supporting references, classifies evidence status and reports validation findings to the Orchestrator.
+
+### Dynamic Specialist Agents
+
+Specialist agents will be created by extending the common `BaseAgent` class.
+
+The intended process is:
+
+1. The AI Facilitator analyses the topic using an LLM.
+2. It identifies the specialist expertise required.
+3. The Orchestrator instantiates the appropriate specialist-agent classes using `BaseAgent`.
+4. The Orchestrator registers and coordinates these agents during deliberation.
 
 ### Autonomous Agent Vision
 
@@ -43,9 +83,7 @@ Each agent is intended to operate as a dynamic software unit with:
 - Ability to respond to challenges and new findings.
 - Adaptive participation across deliberation rounds.
 
-The Roundtable Orchestrator acts as the Agent Manager, coordinating agent communication, execution, contextual information and overall discussion progress.
-
-These capabilities define the intended production architecture. The current prototype implements role-based agents and initial LLM-driven orchestration. Full autonomy, persistent memory and adaptive multi-round collaboration remain development requirements.
+These capabilities define the intended production architecture. The current prototype implements role-based agents and initial LLM-driven orchestration. Full autonomy, persistent memory, AI facilitation, dynamic specialist-agent creation and adaptive multi-round collaboration remain development requirements.
 
 ## Evidence and Research Principles
 
@@ -72,6 +110,10 @@ An initial Python backend prototype has been developed.
 
 **Still under development:**
 
+- AI Facilitator and LLM-driven user interaction.
+- Topic analysis and specialist-agent selection.
+- Dynamic specialist-agent creation through `BaseAgent`.
+- Business Brief generation and approval workflows.
 - Autonomous multi-round agent deliberation.
 - Persistent contextual and agent-specific memory.
 - Dynamic inter-agent communication and adaptive decision-making.
@@ -85,6 +127,8 @@ An initial Python backend prototype has been developed.
 - Administration dashboard and production deployment.
 
 The current repository contains a working backend prototype and product specifications, not a completed production platform.
+
+The AI Facilitator, dynamic specialist-agent management and remaining production capabilities are part of the planned engineering development and handoff scope.
 
 ## Production Integration Architecture
 
@@ -117,10 +161,15 @@ The architecture distinguishes the existing production application, the current 
 | Existing backend services | Google Cloud Run | Existing |
 | Roundtable AI backend | Python, FastAPI | Prototype implemented |
 | AI orchestration | Modular multi-agent architecture | Initial implementation |
+| Core agents | Strategy, Research, Critic, Synthesizer | Implemented |
+| AI Facilitator | LLM-driven facilitation | Planned |
+| Specialist agents | BaseAgent-based dynamic creation | Planned |
+| Evidence validation | Evidence classification and validation | Basic implementation |
 | Data validation | Pydantic | Implemented |
 | LLM integration | Provider-neutral interface | Implemented |
 | Initial LLM providers | Mock, Google Gemini | Implemented |
 | Agent memory | Contextual memory architecture | Planned |
+| RAG and knowledge retrieval | Retrieval-based contextual knowledge | Planned |
 | Testing | Pytest | Implemented |
 | Authentication integration | Existing Firebase infrastructure, subject to review | Planned |
 | Persistence | Firestore or other approved storage | Planned |
