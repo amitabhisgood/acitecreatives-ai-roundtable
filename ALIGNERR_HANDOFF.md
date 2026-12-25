@@ -155,9 +155,13 @@ An initial Python backend prototype has been developed.
 
 The current prototype is a foundation, not a production platform.
 
+The AI Facilitator is not yet implemented. Dynamic topic analysis, LLM-driven specialist selection and specialist-agent instantiation through `BaseAgent` are planned engineering deliverables, not current prototype capabilities.
+
 In particular:
 
 - The current orchestrator performs an initial agent sequence, not the complete planned multi-round deliberation workflow.
+- The AI Facilitator, including its user-interview and topic-analysis capabilities, is not implemented.
+- LLM-driven specialist identification and dynamic specialist-agent creation through `BaseAgent` are not implemented.
 - Agents do not yet have full autonomous decision-making capabilities.
 - Persistent agent-specific and shared contextual memory are not implemented.
 - Dynamic inter-agent communication beyond the current orchestrated execution flow is not implemented.
@@ -200,6 +204,23 @@ Examples include:
 - Healthcare Business Specialist
 
 The architecture should allow new specialist agents to be added without rewriting the core orchestration engine.
+
+### 5.1 BaseAgent and Dynamic Specialist Creation
+
+The intended architecture should provide a common `BaseAgent` class defining the shared interface and capabilities required by participating agents.
+
+Specialist agents should extend `BaseAgent`, inheriting common capabilities such as role configuration, LLM access, context handling, memory access and structured message exchange. Each specialist subclass should define its own domain role, instructions and analytical behaviour.
+
+The planned specialist-selection workflow is:
+
+1. The AI Facilitator analyses the submitted topic and business context using an LLM.
+2. It identifies the specialist expertise required and recommends suitable specialist-agent types.
+3. The Agent Orchestrator validates the proposed agent composition and instantiates the selected specialist subclasses through `BaseAgent`.
+4. The Orchestrator registers and coordinates the selected agents for the Roundtable.
+
+The system should support configurable specialist-agent definitions rather than relying on a fixed list of hardcoded participants.
+
+This dynamic selection and creation workflow is a planned capability and is not implemented in the current prototype.
 
 ## 6. Autonomous Agent Requirements
 
@@ -268,13 +289,38 @@ The orchestrator supervises execution, resource allocation, communication and te
 
 The system should support configurable limits to prevent uncontrolled agent execution.
 
-## 7. Roundtable Orchestrator — Agent Manager
+## 7. AI Facilitator and Roundtable Orchestrator
+
+The production architecture must distinguish the AI Facilitator from the Roundtable Orchestrator. They are separate components with complementary responsibilities.
+
+### 7.1 AI Facilitator
+
+The AI Facilitator is the user-facing conversational component, particularly for T2 and T3 onboarding.
+
+Its planned responsibilities include:
+
+- Interacting with the registered user who initiates a T2 or T3 topic.
+- Using an LLM to understand the user's objectives and clarify the submitted topic.
+- Conducting a structured interview to collect relevant business context.
+- Identifying missing information and asking follow-up questions.
+- Preparing a structured Business Brief for user review and approval where required.
+- Analysing the topic to identify the specialist expertise required.
+- Recommending suitable specialist-agent types to the Orchestrator.
+- Facilitating permitted user-to-agent interaction during T2/T3 workflows.
+
+The AI Facilitator is not one of the four permanent deliberating agents. It supports onboarding, topic understanding, specialist selection and permitted user interaction.
+
+The AI Facilitator is not implemented in the current prototype and is part of the planned engineering scope.
+
+### 7.2 Roundtable Orchestrator — Agent Manager
 
 The Roundtable Orchestrator is the central coordination component and acts as the Agent Manager.
 
 Its responsibilities include:
 
-- Managing agent registration and selection.
+- Receiving topic and Business Brief information prepared through the AI Facilitator.
+- Managing core and specialist-agent registration and selection.
+- Instantiating approved specialist-agent subclasses through the common `BaseAgent` interface.
 - Coordinating agent execution.
 - Facilitating agent-to-agent communication.
 - Maintaining shared discussion context.
@@ -288,7 +334,7 @@ Its responsibilities include:
 
 ### User Participation
 
-The orchestrator also manages interaction with users where the service tier permits it.
+The AI Facilitator manages the conversational interview and clarification process. The Orchestrator coordinates the resulting user interaction with the Roundtable workflow where the service tier permits it.
 
 **T1 — Discover:**
 
@@ -444,6 +490,12 @@ A separate Angular application or independent deployment must not be introduced 
 ### B. Backend and AI Engine
 
 - Production-ready agent architecture.
+- AI Facilitator implementation using an LLM.
+- Topic understanding, clarification and structured user interviews for T2/T3.
+- Business Brief generation, review and approval workflow support.
+- LLM-driven identification and recommendation of specialist expertise.
+- Common `BaseAgent` interface and specialist-agent subclass architecture.
+- Dynamic specialist-agent instantiation, configuration and registration through the Orchestrator.
 - Python/FastAPI services.
 - Cloud Run deployment.
 - Autonomous agent execution.
@@ -592,16 +644,17 @@ Where a requirement is marked TBD or remains undecided, the engineering team sho
 |---|---|
 | 1 | Review existing AciteCreatives Angular application, Cloud Run services and Python prototype |
 | 2 | Finalize integration architecture and API contracts |
-| 3 | Implement autonomous agents, contextual memory and dynamic communication |
-| 4 | Complete multi-round orchestration and research capabilities |
-| 5 | Integrate Roundtable interfaces into the existing Angular 19 application using Tailwind CSS v4 |
-| 6 | Implement authentication, persistence and API integration |
-| 7 | Implement T1 workflows |
-| 8 | Implement T2 workflows |
-| 9 | Implement T3 workflows |
-| 10 | Implement audio, recording and presentation capabilities |
-| 11 | Integrate optional paid add-ons |
-| 12 | Testing, security, deployment and production handover |
+| 3 | Implement the AI Facilitator, BaseAgent specialist architecture and dynamic specialist selection |
+| 4 | Implement autonomous agents, contextual memory and dynamic communication |
+| 5 | Complete multi-round orchestration and research capabilities |
+| 6 | Integrate Roundtable interfaces into the existing Angular 19 application using Tailwind CSS v4 |
+| 7 | Implement authentication, persistence and API integration |
+| 8 | Implement T1 workflows |
+| 9 | Implement T2 workflows |
+| 10 | Implement T3 workflows |
+| 11 | Implement audio, recording and presentation capabilities |
+| 12 | Integrate optional paid add-ons |
+| 13 | Testing, security, deployment and production handover |
 
 The final sequencing should be agreed with the engineering team.
 
@@ -616,6 +669,9 @@ The engagement is considered successfully delivered when:
 - Existing production functionality remains operational.
 - Cloud Run backend services are integrated with the Angular frontend.
 - Python-based agent and orchestration services execute through the agreed backend architecture.
+- The AI Facilitator supports the agreed T2/T3 interview, topic-understanding and Business Brief workflows.
+- Specialist expertise can be identified from the topic using the agreed LLM-driven process.
+- Specialist agents can be instantiated through `BaseAgent` subclasses and registered by the Orchestrator.
 - The core multi-agent engine supports configurable autonomous multi-round deliberation.
 - Agents support contextual memory and dynamic communication.
 - Evidence and source attribution requirements are met.
